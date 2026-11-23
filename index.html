@@ -4000,42 +4000,72 @@ const GAME_PATCH = {
 const GAME_ROADMAP = {
   /* 2026-11-23 공식 디스코드 공지(Delta, "Development Update")를 우리 말로 정리한 것. 원문을 그대로 옮기지 않는다(§5-B).
      이전 항목("새 영웅 계속 추가"·"우주선 빈 공간")은 이번 발표로 낡아서 뺐다 — 새 영웅은 보류.
-     다음 발표가 나오면 date·tiles 만 바꾼다. tiles 는 ko/en/ja/zh, 나머지 언어는 en 으로 떨어진다. */
+     다음 발표가 나오면 date·tiles 만 바꾼다. tiles 는 9개 언어 모두 적는다(2026.11.23-b). 빠진 언어는 en 으로 떨어진다. */
   date:"2026-11-23",
   head:{ ko:"🚀 개발 소식 — 지금 만들고 있는 것", en:"🚀 Dev update — what's in the works", ja:"🚀 開発状況 — いま作っているもの", zh:"🚀 開發近況 — 正在製作的內容", fr:"🚀 Point dev — ce qui est en préparation", de:"🚀 Dev-Update — woran gearbeitet wird", es:"🚀 Novedades de desarrollo — en qué se trabaja", pt:"🚀 Novidades do desenvolvimento — no que estão trabalhando", ru:"🚀 Новости разработки — над чем идёт работа" },
-  lead:{ ko:"개발사가 11월 23일 공식 디스코드에 올린 개발 현황을 정리했어요.", en:"A summary of the development update the studio posted on the official Discord on Nov 23.", ja:"開発チームが11月23日に公式Discordで公開した開発状況をまとめました。", zh:"整理了開發團隊 11 月 23 日在官方 Discord 公布的開發近況。" },
+  lead:{ ko:"개발사가 11월 23일 공식 디스코드에 올린 개발 현황을 정리했어요.", en:"A summary of the development update the studio posted on the official Discord on Nov 23.", ja:"開発チームが11月23日に公式Discordで公開した開発状況をまとめました。", zh:"整理了開發團隊 11 月 23 日在官方 Discord 公布的開發近況。", fr:"Résumé du point de développement publié par le studio sur le Discord officiel le 23 novembre.", de:"Zusammenfassung des Entwicklungs-Updates, das das Studio am 23. November im offiziellen Discord veröffentlicht hat.", es:"Resumen de la actualización de desarrollo que el estudio publicó en el Discord oficial el 23 de noviembre.", pt:"Resumo da atualização de desenvolvimento que o estúdio publicou no Discord oficial em 23 de novembro.", ru:"Краткий пересказ новостей разработки, которые студия опубликовала в официальном Discord 23 ноября." },
   more:{ ko:"공식 디스코드에서 원문 보기 ↗", en:"Read the original on the official Discord ↗", ja:"公式Discordで原文を見る ↗", zh:"到官方 Discord 看原文 ↗", fr:"Lire l'original sur le Discord officiel ↗", de:"Original im offiziellen Discord lesen ↗", es:"Leer el original en el Discord oficial ↗", pt:"Ler o original no Discord oficial ↗", ru:"Читать оригинал в официальном Discord ↗" },
   note:{ ko:"개발사 공식 안내(공식 디스코드) 기준 · 일정은 바뀔 수 있어요", en:"From the studio's official Discord · dates may change", ja:"開発チーム公式Discord基準 · 日程は変わる場合があります", zh:"依開發團隊官方 Discord · 日程可能變動" ,fr:"Depuis le Discord officiel du studio · dates susceptibles de changer",de:"Aus dem offiziellen Discord des Studios · Termine können sich ändern",es:"Del Discord oficial del estudio · las fechas pueden cambiar",pt:"Do Discord oficial do estúdio · as datas podem mudar",ru:"Из официального Discord студии · сроки могут измениться"},
   quote:{ ko:"개발사는 일부 업데이트가 예상보다 오래 걸리고 있다는 점을 알고 있다며, 게임을 계속 발전시키겠다는 뜻과 함께 기다려 준 유저들에게 감사를 전했어요.",
           en:"The studio acknowledged that some updates are taking longer than expected, said the game will keep evolving, and thanked players for sticking around.",
           ja:"開発チームは、一部のアップデートに想定より時間がかかっていることを認めたうえで、ゲームを進化させ続けると述べ、待ってくれているプレイヤーに感謝を伝えました。",
-          zh:"開發團隊坦言部分更新花的時間比預期更久，並表示會持續讓遊戲進化，也感謝一路相伴的玩家。" },
+          zh:"開發團隊坦言部分更新花的時間比預期更久，並表示會持續讓遊戲進化，也感謝一路相伴的玩家。",
+          fr:"Le studio reconnaît que certaines mises à jour prennent plus de temps que prévu, assure que le jeu continuera d'évoluer et remercie les joueurs de leur fidélité.",
+          de:"Das Studio räumt ein, dass manche Updates länger dauern als erwartet, versichert, dass sich das Spiel weiterentwickelt, und dankt den Spielern für ihre Treue.",
+          es:"El estudio reconoce que algunas actualizaciones tardan más de lo esperado, asegura que el juego seguirá evolucionando y agradece a los jugadores por seguir ahí.",
+          pt:"O estúdio reconhece que algumas atualizações estão demorando mais do que o esperado, garante que o jogo vai continuar evoluindo e agradece aos jogadores por continuarem junto.",
+          ru:"Студия признаёт, что некоторые обновления занимают больше времени, чем ожидалось, обещает и дальше развивать игру и благодарит игроков за то, что они остаются с ней." },
   tiles:[
     { k:"year", ic:"tree", wide:1,
       ko:{ t:"영웅 레벨·능력·특전 대개편", c:"올해 안", p:"영웅 성장 방식이 크게 바뀝니다. 지금처럼 체력과 공격력만 오르고 특전 8개 중 4개를 고르는 대신, <b>특성 트리</b>로 영웅을 여러 방향으로 키우게 돼요. 나만의 빌드와 플레이 스타일을 더 자유롭게 만들 수 있게 하는 것이 목표예요." },
       en:{ t:"Hero levels, abilities & perks overhaul", c:"This year", p:"Hero progression is getting a major redesign. Instead of just raising health and damage and picking 4 of 8 perks, you'll grow each hero in different directions through a <b>talent tree</b>. The goal is more freedom to create your own builds and playstyles." },
       ja:{ t:"ヒーローのレベル・アビリティ・パーク大改修", c:"年内", p:"ヒーロー育成が大きく作り直されます。体力とダメージが上がり、8個のパークから4個を選ぶだけの今の仕組みに代わって、<b>タレントツリー</b>でヒーローをさまざまな方向に育てられるようになります。自分だけのビルドやプレイスタイルを、より自由に作れるようにするのが狙いです。" },
-      zh:{ t:"英雄等級、技能與符文大改版", c:"今年內", p:"英雄成長系統將大幅重製。不再只是提升生命與傷害、從 8 個符文中選 4 個，而是透過<b>天賦樹</b>把英雄往不同方向培養。目標是讓大家更自由地打造自己的配置與玩法。" } },
+      zh:{ t:"英雄等級、技能與符文大改版", c:"今年內", p:"英雄成長系統將大幅重製。不再只是提升生命與傷害、從 8 個符文中選 4 個，而是透過<b>天賦樹</b>把英雄往不同方向培養。目標是讓大家更自由地打造自己的配置與玩法。" },
+      fr:{ t:"Refonte des niveaux, capacités et atouts des héros", c:"Cette année", p:"La progression des héros est entièrement repensée. Au lieu d'augmenter simplement la vie et les dégâts et de choisir 4 atouts sur 8, vous ferez évoluer chaque héros dans différentes directions grâce à un <b>arbre de talents</b>. L'objectif : plus de liberté pour créer vos propres builds et styles de jeu." },
+      de:{ t:"Überarbeitung von Heldenstufen, Fähigkeiten und Perks", c:"Dieses Jahr", p:"Der Heldenfortschritt wird grundlegend neu gestaltet. Statt nur Leben und Schaden zu erhöhen und 4 von 8 Perks zu wählen, entwickelst du jeden Helden über einen <b>Talentbaum</b> in verschiedene Richtungen. Das Ziel: mehr Freiheit für eigene Builds und Spielstile." },
+      es:{ t:"Renovación de niveles, habilidades y ventajas de héroes", c:"Este año", p:"La progresión de los héroes se rediseña a fondo. En lugar de solo subir vida y daño y elegir 4 de 8 ventajas, desarrollarás a cada héroe en distintas direcciones con un <b>árbol de talentos</b>. El objetivo: más libertad para crear tus propias builds y estilos de juego." },
+      pt:{ t:"Reformulação de níveis, habilidades e vantagens dos heróis", c:"Este ano", p:"A progressão dos heróis vai passar por uma grande reformulação. Em vez de só aumentar vida e dano e escolher 4 de 8 vantagens, você vai evoluir cada herói em direções diferentes por meio de uma <b>árvore de talentos</b>. O objetivo: mais liberdade para criar suas próprias builds e estilos de jogo." },
+      ru:{ t:"Переработка уровней, способностей и перков героев", c:"В этом году", p:"Развитие героев серьёзно переделывают. Вместо простого роста здоровья и урона и выбора 4 перков из 8 вы сможете развивать каждого героя в разных направлениях через <b>древо талантов</b>. Цель — дать больше свободы для собственных билдов и стилей игры." } },
     { k:"prep", ic:"gift",
       ko:{ t:"시즌 이벤트", c:"준비 중", p:"다가오는 연말을 맞아 새 콘텐츠를 준비하고 있어요. 블랙 프라이데이와 크리스마스에 <b>새 스킨</b>과 <b>특별 상품</b>이 나올 예정이에요." },
       en:{ t:"Seasonal events", c:"In preparation", p:"New content is on the way for the holidays — expect <b>new skins</b> and <b>special offers</b> for Black Friday and Christmas." },
       ja:{ t:"シーズンイベント", c:"準備中", p:"年末に向けて新コンテンツを準備中。ブラックフライデーとクリスマスには<b>新スキン</b>と<b>特別オファー</b>が登場する予定です。" },
-      zh:{ t:"季節活動", c:"準備中", p:"正在為即將到來的節日準備新內容。黑色星期五與聖誕節預計推出<b>新造型</b>與<b>特別優惠</b>。" } },
+      zh:{ t:"季節活動", c:"準備中", p:"正在為即將到來的節日準備新內容。黑色星期五與聖誕節預計推出<b>新造型</b>與<b>特別優惠</b>。" },
+      fr:{ t:"Événements saisonniers", c:"En préparation", p:"Du nouveau contenu arrive pour les fêtes : attendez-vous à de <b>nouveaux skins</b> et à des <b>offres spéciales</b> pour le Black Friday et Noël." },
+      de:{ t:"Saisonale Events", c:"In Vorbereitung", p:"Für die Feiertage sind neue Inhalte in Arbeit – freu dich auf <b>neue Skins</b> und <b>Sonderangebote</b> zum Black Friday und zu Weihnachten." },
+      es:{ t:"Eventos de temporada", c:"En preparación", p:"Llega contenido nuevo para las fiestas: habrá <b>nuevos aspectos</b> y <b>ofertas especiales</b> por el Black Friday y la Navidad." },
+      pt:{ t:"Eventos sazonais", c:"Em preparação", p:"Vem conteúdo novo para as festas: espere <b>novas skins</b> e <b>ofertas especiais</b> na Black Friday e no Natal." },
+      ru:{ t:"Сезонные события", c:"Готовится", p:"К праздникам готовят новый контент: к Чёрной пятнице и Рождеству ждите <b>новые скины</b> и <b>специальные предложения</b>." } },
     { k:"q1", ic:"clan",
       ko:{ t:"클랜 시스템", c:"2027년 1분기", p:"지금은 <b>설계 단계</b>예요. 개발과 첫 출시는 <b>2027년 1분기</b>로 계획돼 있고, 클랜 리더들과 함께 기능을 다듬고 있어요." },
       en:{ t:"Clan system", c:"Q1 2027", p:"Currently in the <b>design stage</b>. Development and the first release are planned for <b>Q1 2027</b>, shaped together with clan leaders." },
       ja:{ t:"クランシステム", c:"2027年 第1四半期", p:"現在は<b>設計段階</b>。開発と最初のリリースは<b>2027年第1四半期</b>の予定で、クランリーダーたちと一緒に形にしています。" },
-      zh:{ t:"公會系統", c:"2027 年第一季", p:"目前處於<b>設計階段</b>，開發與首次推出預定在 <b>2027 年第一季</b>，並與各公會會長一起打磨這項功能。" } },
+      zh:{ t:"公會系統", c:"2027 年第一季", p:"目前處於<b>設計階段</b>，開發與首次推出預定在 <b>2027 年第一季</b>，並與各公會會長一起打磨這項功能。" },
+      fr:{ t:"Système de clans", c:"T1 2027", p:"Actuellement en <b>phase de conception</b>. Le développement et la première sortie sont prévus pour le <b>1er trimestre 2027</b>, en collaboration avec les chefs de clan." },
+      de:{ t:"Clan-System", c:"Q1 2027", p:"Derzeit in der <b>Designphase</b>. Entwicklung und erste Veröffentlichung sind für das <b>1. Quartal 2027</b> geplant – gemeinsam mit Clan-Anführern gestaltet." },
+      es:{ t:"Sistema de clanes", c:"T1 2027", p:"Ahora mismo está en <b>fase de diseño</b>. El desarrollo y el primer lanzamiento están previstos para el <b>primer trimestre de 2027</b>, trabajando junto a los líderes de clan." },
+      pt:{ t:"Sistema de clãs", c:"1º tri. de 2027", p:"No momento está na <b>fase de design</b>. O desenvolvimento e o primeiro lançamento estão planejados para o <b>1º trimestre de 2027</b>, em parceria com os líderes de clã." },
+      ru:{ t:"Система кланов", c:"I кв. 2027", p:"Сейчас на <b>этапе проектирования</b>. Разработка и первый релиз запланированы на <b>I квартал 2027 года</b>; функцию прорабатывают вместе с лидерами кланов." } },
     { k:"wip", ic:"sprout",
       ko:{ t:"신규 유저 경험 · 게임 성장", c:"개선 중", p:"게임을 시작한 첫 몇 시간·며칠의 경험(처음 안내, 초반 성장, 게임 내 경제)을 다듬고 있어요. 기존 유저 눈에는 덜 띄지만, 새 유저가 더 많이 남아야 <b>매칭이 좋아지고 경기가 더 치열해져요</b>." },
       en:{ t:"New player experience & growth", c:"In progress", p:"The first hours and days of play are being improved — onboarding, early progression and the game economy. Less visible to veterans, but keeping more new players means <b>better matchmaking and more competitive matches</b> for everyone." },
       ja:{ t:"新規プレイヤー体験とゲームの成長", c:"改善中", p:"始めて最初の数時間・数日の体験（導入、序盤の成長、ゲーム内経済）を改善しています。ベテランには見えにくい作業ですが、新規プレイヤーが定着すれば<b>マッチングが良くなり、より競り合う試合</b>が増えます。" },
-      zh:{ t:"新手體驗與遊戲成長", c:"改善中", p:"正在改善剛開始遊玩的最初幾小時、幾天的體驗（新手引導、前期成長、遊戲經濟）。老玩家可能不太有感，但留住更多新玩家，<b>配對會更好、對戰也更有競爭性</b>。" } },
+      zh:{ t:"新手體驗與遊戲成長", c:"改善中", p:"正在改善剛開始遊玩的最初幾小時、幾天的體驗（新手引導、前期成長、遊戲經濟）。老玩家可能不太有感，但留住更多新玩家，<b>配對會更好、對戰也更有競爭性</b>。" },
+      fr:{ t:"Expérience des nouveaux joueurs et croissance", c:"En cours", p:"Les premières heures et les premiers jours de jeu sont améliorés : prise en main, progression initiale et économie du jeu. Moins visible pour les vétérans, mais garder plus de nouveaux joueurs, c'est un <b>meilleur matchmaking et des matchs plus compétitifs</b> pour tous." },
+      de:{ t:"Neue-Spieler-Erfahrung & Wachstum", c:"In Arbeit", p:"Die ersten Stunden und Tage im Spiel werden verbessert – Einstieg, früher Fortschritt und Spielökonomie. Für Veteranen weniger sichtbar, aber mehr neue Spieler bedeuten <b>besseres Matchmaking und spannendere Matches</b> für alle." },
+      es:{ t:"Experiencia de nuevos jugadores y crecimiento", c:"En curso", p:"Se están mejorando las primeras horas y días de juego: introducción, progresión inicial y economía del juego. Es menos visible para los veteranos, pero retener a más jugadores nuevos significa <b>mejor emparejamiento y partidas más competitivas</b> para todos." },
+      pt:{ t:"Experiência de novos jogadores e crescimento", c:"Em andamento", p:"As primeiras horas e dias de jogo estão sendo melhorados: introdução, progressão inicial e economia do jogo. É menos visível para os veteranos, mas manter mais jogadores novos significa <b>matchmaking melhor e partidas mais competitivas</b> para todos." },
+      ru:{ t:"Опыт новых игроков и рост игры", c:"В работе", p:"Улучшают первые часы и дни игры: обучение, раннее развитие и игровую экономику. Ветеранам это менее заметно, но чем больше новичков остаётся, тем <b>лучше подбор матчей и напряжённее сами матчи</b> для всех." } },
     { k:"hold", ic:"hero",
       ko:{ t:"새 영웅", c:"보류", p:"새 영웅 개발은 <b>잠시 멈춘 상태</b>예요. 개발사는 꼭 다시 돌아오고 싶다고 밝혔고, <b>2027년 1분기 말</b>까지 이 결정을 다시 검토한다고 해요." },
       en:{ t:"New heroes", c:"On hold", p:"New hero development is <b>paused for now</b>. The studio says it absolutely wants to return to it and will revisit the decision by the <b>end of Q1 2027</b>." },
       ja:{ t:"新ヒーロー", c:"保留", p:"新ヒーローの開発は<b>いったん保留</b>です。開発チームは必ず再開したいとしており、<b>2027年第1四半期の終わり</b>までにこの判断を見直すとのことです。" },
-      zh:{ t:"新英雄", c:"暫緩", p:"新英雄的開發<b>目前暫緩</b>。開發團隊表示一定想重新啟動，並會在 <b>2027 年第一季結束前</b>重新評估這個決定。" } }
+      zh:{ t:"新英雄", c:"暫緩", p:"新英雄的開發<b>目前暫緩</b>。開發團隊表示一定想重新啟動，並會在 <b>2027 年第一季結束前</b>重新評估這個決定。" },
+      fr:{ t:"Nouveaux héros", c:"En pause", p:"Le développement de nouveaux héros est <b>en pause pour l'instant</b>. Le studio dit vouloir absolument y revenir et réexaminera cette décision d'ici la <b>fin du 1er trimestre 2027</b>." },
+      de:{ t:"Neue Helden", c:"Pausiert", p:"Die Entwicklung neuer Helden ist <b>vorerst pausiert</b>. Das Studio will unbedingt dazu zurückkehren und die Entscheidung bis <b>Ende des 1. Quartals 2027</b> erneut prüfen." },
+      es:{ t:"Nuevos héroes", c:"En pausa", p:"El desarrollo de nuevos héroes está <b>en pausa por ahora</b>. El estudio dice que sin duda quiere retomarlo y que revisará la decisión antes de <b>finales del primer trimestre de 2027</b>." },
+      pt:{ t:"Novos heróis", c:"Em pausa", p:"O desenvolvimento de novos heróis está <b>pausado por enquanto</b>. O estúdio diz que quer muito voltar a isso e vai reavaliar a decisão até o <b>fim do 1º trimestre de 2027</b>." },
+      ru:{ t:"Новые герои", c:"На паузе", p:"Разработка новых героев <b>пока приостановлена</b>. Студия говорит, что обязательно хочет к ней вернуться и пересмотрит это решение до <b>конца I квартала 2027 года</b>." } }
   ]
 };
 /* 🆕 사이트 주요 업데이트 로그 (최신이 위) — 업데이트할 때마다 맨 위에 항목 하나만 추가 */
@@ -4044,7 +4074,12 @@ const SITE_UPDATES = [
     ko:"🚀 <b>개발사 개발 소식</b>을 공지 맨 위에 정리했어요 — 영웅 성장 대개편(특성 트리 · 올해 안), 클랜 시스템(2027년 1분기 계획), 연말 이벤트, 새 영웅 개발 보류. 11월 23일 공식 디스코드 발표 기준이에요",
     en:"🚀 The studio's <b>development update</b> is now summarized at the top of the Notice tab — hero progression overhaul (talent tree, this year), clan system (planned for Q1 2027), holiday events, and new heroes on hold. Based on the Nov 23 post on the official Discord",
     ja:"🚀 開発チームの<b>開発状況</b>をお知らせの一番上にまとめました — ヒーロー育成の大改修（タレントツリー・年内）、クランシステム（2027年第1四半期予定）、年末イベント、新ヒーロー開発は保留。11月23日の公式Discord発表に基づきます",
-    zh:"🚀 已把開發團隊的<b>開發近況</b>整理在公告最上方 — 英雄成長大改版（天賦樹、今年內）、公會系統（預定 2027 年第一季）、年末活動、新英雄開發暫緩。依 11 月 23 日官方 Discord 公告整理" },
+    zh:"🚀 已把開發團隊的<b>開發近況</b>整理在公告最上方 — 英雄成長大改版（天賦樹、今年內）、公會系統（預定 2027 年第一季）、年末活動、新英雄開發暫緩。依 11 月 23 日官方 Discord 公告整理",
+    fr:"🚀 Le <b>point de développement</b> du studio est désormais résumé tout en haut des annonces — refonte de la progression des héros (arbre de talents, cette année), système de clans (prévu au 1er trimestre 2027), événements de fin d'année et nouveaux héros en pause. D'après l'annonce du 23 novembre sur le Discord officiel",
+    de:"🚀 Das <b>Entwicklungs-Update</b> des Studios steht jetzt zusammengefasst ganz oben bei den Ankündigungen – Überarbeitung des Heldenfortschritts (Talentbaum, dieses Jahr), Clan-System (geplant für das 1. Quartal 2027), Feiertags-Events und pausierte neue Helden. Grundlage: Beitrag vom 23. November im offiziellen Discord",
+    es:"🚀 La <b>actualización de desarrollo</b> del estudio ya está resumida en la parte superior de los avisos: renovación de la progresión de héroes (árbol de talentos, este año), sistema de clanes (previsto para el primer trimestre de 2027), eventos de fin de año y nuevos héroes en pausa. Según la publicación del 23 de noviembre en el Discord oficial",
+    pt:"🚀 A <b>atualização de desenvolvimento</b> do estúdio agora está resumida no topo dos avisos: reformulação da progressão dos heróis (árvore de talentos, este ano), sistema de clãs (planejado para o 1º trimestre de 2027), eventos de fim de ano e novos heróis em pausa. Com base na publicação de 23 de novembro no Discord oficial",
+    ru:"🚀 <b>Новости разработки</b> от студии теперь кратко изложены в самом верху объявлений: переработка развития героев (древо талантов, в этом году), система кланов (запланирована на I квартал 2027 года), праздничные события и пауза в разработке новых героев. По публикации от 23 ноября в официальном Discord" },
   { date:"2026-10-17",
     ko:"🏆 <b>아시아 컵</b>이 다시 열려요 — <b>10월 24일 (토) 저녁 8시</b>, 접수 마감 10월 22일 (목). 조별 리그 → 4강 토너먼트(3판 2선승), 맵·모드 올랜덤. 1~3위 팀 전원에게 게임 내 태그와 배너, MVP에게 태그와 배너를 개발사가 줍니다. 상단 <b>대회</b> 메뉴에서 신청하세요",
     en:"🏆 The <b>Asia Cup</b> is back — <b>Saturday, Oct 24, 8 PM KST</b>, sign-ups close Oct 22 (Thu). Group stage → 4-team knockout (best of 3), all random maps and modes. Every player on the top 3 teams gets an in-game tag and banner, and the MVP gets a tag and banner, from the devs. Sign up in the <b>Cup</b> menu at the top",
@@ -5337,7 +5372,7 @@ if("serviceWorker" in navigator){
 }
 
 /* ════════ 사이트 버전 (배포 반영 확인 · 제보 버전 식별용) ════════ */
-const SITE_VERSION = "2026.11.23-a";
+const SITE_VERSION = "2026.11.23-b";
 function showVersion(){ const v=document.getElementById("verTag"); if(v) v.textContent="v"+SITE_VERSION; }
 if(document.readyState==="loading") document.addEventListener("DOMContentLoaded", showVersion);
 else showVersion();
