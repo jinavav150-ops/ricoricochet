@@ -904,6 +904,28 @@
   .notice .ncard li{padding-left:21px;text-indent:-21px}
   .notice a{color:var(--ricochet);text-decoration:none;font-weight:600}
   .notice a:hover{text-decoration:underline}
+  /* 🚀 개발 소식 카드 (2026-11-23) — section 이라 .ncard nth-of-type 색 배정에 영향 없음. 색은 여기서 직접 지정 */
+  .notice .ncard.ndev{--acc:#a78bfa;background:linear-gradient(180deg,rgba(167,139,250,.11),rgba(167,139,250,.02));border-color:rgba(167,139,250,.38);border-left-color:#a78bfa;padding:14px 15px 13px;margin:2px 0 13px}
+  .notice .ndev h4{font-size:14.5px;margin-bottom:6px}
+  .notice .ndevlead{margin:0 0 11px;font-size:12.3px;color:var(--sub);line-height:1.6}
+  .notice .ndevgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:9px}
+  .notice .ndevit{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:11px 12px 12px;min-width:0}
+  .notice .ndevit.wide{grid-column:1/-1;border-color:var(--c)}
+  .notice .ndevtop{display:flex;align-items:center;flex-wrap:wrap;gap:6px 8px;margin-bottom:7px}
+  .notice .ndevic{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:var(--cb);color:var(--c);flex-shrink:0}
+  .notice .ndico{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+  .notice .ndevit h5{margin:0;font-size:13px;color:var(--txt);font-weight:700;flex:1 1 120px;min-width:0;line-height:1.35}
+  .notice .ndevchip{font-size:10.5px;font-weight:700;color:var(--c);background:var(--cb);border:1px solid var(--c);border-radius:999px;padding:1px 8px;white-space:nowrap}
+  .notice .ndevit p{margin:0;font-size:12.3px;color:var(--sub);line-height:1.65}
+  .notice .ndevit p b{color:var(--txt);font-weight:600}
+  .notice .ndevquote{margin:10px 0 0;padding:9px 12px;border-left:2px solid var(--acc);background:rgba(255,255,255,.035);border-radius:0 9px 9px 0;font-size:12px;color:var(--sub);line-height:1.65}
+  .notice .ndevfoot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:5px 14px;margin-top:10px;font-size:11.5px}
+  .notice .ndevfoot span{font-size:11px;opacity:.6;color:var(--sub)}
+  .notice .k-year{--c:#ffb02e;--cb:rgba(255,176,46,.13)}
+  .notice .k-prep{--c:#4ade80;--cb:rgba(74,222,128,.12)}
+  .notice .k-q1{--c:#5da9ff;--cb:rgba(93,169,255,.13)}
+  .notice .k-wip{--c:#22d3ee;--cb:rgba(34,211,238,.12)}
+  .notice .k-hold{--c:#f87171;--cb:rgba(248,113,113,.12)}
   /* ── 커뮤니티 드롭다운 (nav) ── */
   #commTabs{display:none}
   .navcaret{font-size:10px;opacity:.7;margin-left:-2px}
@@ -3739,14 +3761,14 @@ const NOTICE = {
   ko:{ label:"공지", title:"공지", desc:"사이트 소식 · 앞으로의 운영 방향",
     html:`<div class="notice">
       <p class="nlead">안녕하세요, 이 사이트를 만들고 운영하는 <b>MAMMON</b>입니다. RICOCHET SQUAD를 사랑하는 분들을 위한 <b>비공식 팬 사이트</b>예요. 게임을 더 재미있게 즐기실 수 있도록 정확한 정보와 커뮤니티를 계속 다듬고 있습니다.</p>
-      {{FEATURED}}
+      {{ROADMAP}}{{FEATURED}}
       <div class="ncard"><h4>✅ 지금까지 만든 것</h4><ul>
         <li>🎯 <b>카운터픽</b> — 적 조합에 맞는 상성 추천</li>
         <li>📖 <b>도감</b> — 13영웅 스탯·스킬·퍽을 게임 데이터에서 직접 추출·검증 (레벨 1~15)</li>
         <li>💬 <b>커뮤니티</b> — 실시간 채팅·티어 투표·팁·피드백 (9개 언어 자동 번역)</li>
         <li>🔒 <b>안전</b> — 욕설·개인정보 필터, 신고, 보안 강화</li>
       </ul></div>
-      {{GAMEPATCH}}{{ROADMAP}}{{SITEUPDATES}}
+      {{GAMEPATCH}}{{SITEUPDATES}}
       <div class="ncard"><h4>🤝 앞으로의 약속</h4><ul>
         <li>게임이 패치되면 <b>추측이 아닌 실제 게임 데이터</b>를 기준으로 최대한 빠르고 정확하게 반영하겠습니다</li>
         <li>여러분의 <b>피드백과 티어 투표</b>를 사이트에 계속 녹이겠습니다</li>
@@ -3761,14 +3783,14 @@ const NOTICE = {
   en:{ label:"Notice", title:"Notice", desc:"Site news · where we're headed",
     html:`<div class="notice">
       <p class="nlead">Hi, I'm <b>MAMMON</b>, the creator and operator of this site — an <b>unofficial fan site</b> for RICOCHET SQUAD lovers. I keep refining accurate info and the community so you can enjoy the game even more.</p>
-      {{FEATURED}}
+      {{ROADMAP}}{{FEATURED}}
       <div class="ncard"><h4>✅ What we've built</h4><ul>
         <li>🎯 <b>Counter-pick</b> — matchup picks for the enemy lineup</li>
         <li>📖 <b>Hero Dex</b> — 13 heroes' stats/skills/perks extracted & verified from game data (Lv 1–15)</li>
         <li>💬 <b>Community</b> — live chat, tier votes, tips, feedback (auto-translated · 9 languages)</li>
         <li>🔒 <b>Safety</b> — profanity/personal-info filters, reporting, hardened security</li>
       </ul></div>
-      {{GAMEPATCH}}{{ROADMAP}}{{SITEUPDATES}}
+      {{GAMEPATCH}}{{SITEUPDATES}}
       <div class="ncard"><h4>🤝 Our promise</h4><ul>
         <li>When the game gets patched, we reflect it fast and accurately — <b>based on real game data, never guesses</b></li>
         <li>We keep weaving your <b>feedback and tier votes</b> into the site</li>
@@ -3783,14 +3805,14 @@ const NOTICE = {
   ja:{ label:"お知らせ", title:"お知らせ", desc:"サイトの最新情報 · 今後の方針",
     html:`<div class="notice">
       <p class="nlead">こんにちは、このサイトを制作・運営している <b>MAMMON</b> です。RICOCHET SQUAD を愛する皆さんのための<b>非公式ファンサイト</b>です。より楽しく遊べるよう、正確な情報とコミュニティを磨き続けています。</p>
-      {{FEATURED}}
+      {{ROADMAP}}{{FEATURED}}
       <div class="ncard"><h4>✅ これまで作ったもの</h4><ul>
         <li>🎯 <b>カウンターピック</b> — 敵の編成に合わせた相性おすすめ</li>
         <li>📖 <b>図鑑</b> — 13ヒーローのステータス・スキル・パークをゲームデータから直接抽出・検証（Lv1〜15）</li>
         <li>💬 <b>コミュニティ</b> — リアルタイムチャット・ティア投票・攻略メモ・フィードバック（9言語 自動翻訳）</li>
         <li>🔒 <b>安全</b> — 暴言・個人情報フィルター、通報、セキュリティ強化</li>
       </ul></div>
-      {{GAMEPATCH}}{{ROADMAP}}{{SITEUPDATES}}
+      {{GAMEPATCH}}{{SITEUPDATES}}
       <div class="ncard"><h4>🤝 これからの約束</h4><ul>
         <li>ゲームがアップデートされたら、<b>推測ではなく実際のゲームデータ</b>を基に、できる限り早く正確に反映します</li>
         <li>皆さんの<b>フィードバックとティア投票</b>をサイトに反映し続けます</li>
@@ -3805,14 +3827,14 @@ const NOTICE = {
   zh:{ label:"公告", title:"公告", desc:"網站消息 · 未來方向",
     html:`<div class="notice">
       <p class="nlead">您好，我是製作與營運本站的 <b>MAMMON</b>。這是為熱愛 RICOCHET SQUAD 的玩家打造的<b>非官方粉絲網站</b>。我持續打磨準確的資訊與社群，讓你更盡興地遊玩。</p>
-      {{FEATURED}}
+      {{ROADMAP}}{{FEATURED}}
       <div class="ncard"><h4>✅ 目前已完成</h4><ul>
         <li>🎯 <b>剋制選角</b> — 依敵方陣容推薦剋制英雄</li>
         <li>📖 <b>圖鑑</b> — 13 位英雄的數值·技能·天賦，直接從遊戲資料擷取並驗證（Lv1〜15）</li>
         <li>💬 <b>社群</b> — 即時聊天·梯隊投票·攻略·意見回饋（9種語言 自動翻譯）</li>
         <li>🔒 <b>安全</b> — 髒話·個資過濾、檢舉、資安強化</li>
       </ul></div>
-      {{GAMEPATCH}}{{ROADMAP}}{{SITEUPDATES}}
+      {{GAMEPATCH}}{{SITEUPDATES}}
       <div class="ncard"><h4>🤝 未來的承諾</h4><ul>
         <li>遊戲更新時，<b>以實際遊戲資料為準，絕不臆測</b>，盡快且準確地反映</li>
         <li>持續把大家的<b>回饋與梯隊投票</b>融入網站</li>
@@ -3828,14 +3850,14 @@ const NOTICE = {
   fr:{ label:"Annonces", title:"Annonces", desc:"Actus du site · notre direction",
     html:`<div class="notice">
       <p class="nlead">Salut, je suis <b>MAMMON</b>, créateur et opérateur de ce site — un <b>site de fans non officiel</b> pour les amoureux de RICOCHET SQUAD. Je continue d'affiner des infos précises et la communauté pour que vous profitiez encore plus du jeu.</p>
-      {{FEATURED}}
+      {{ROADMAP}}{{FEATURED}}
       <div class="ncard"><h4>✅ Ce qu'on a construit</h4><ul>
         <li>🎯 <b>Counter-pick</b> — des picks adaptés à la compo ennemie</li>
         <li>📖 <b>Codex des héros</b> — stats/compétences/atouts des 13 héros extraits et vérifiés depuis les données du jeu (niv. 1–15)</li>
         <li>💬 <b>Communauté</b> — chat en direct, votes de tier, astuces, feedback (traduction auto · 9 langues)</li>
         <li>🔒 <b>Sécurité</b> — filtres injures/infos perso, signalements, sécurité renforcée</li>
       </ul></div>
-      {{GAMEPATCH}}{{ROADMAP}}{{SITEUPDATES}}
+      {{GAMEPATCH}}{{SITEUPDATES}}
       <div class="ncard"><h4>🤝 Notre promesse</h4><ul>
         <li>À chaque patch du jeu, on le reflète vite et précisément — <b>à partir des vraies données du jeu, jamais de suppositions</b></li>
         <li>On continue d'intégrer vos <b>feedbacks et votes de tier</b> au site</li>
@@ -3850,14 +3872,14 @@ const NOTICE = {
   de:{ label:"Ankündigungen", title:"Ankündigungen", desc:"Site-News · wohin die Reise geht",
     html:`<div class="notice">
       <p class="nlead">Hi, ich bin <b>MAMMON</b>, Ersteller und Betreiber dieser Seite — einer <b>inoffiziellen Fanseite</b> für alle, die RICOCHET SQUAD lieben. Ich verfeinere laufend präzise Infos und die Community, damit ihr noch mehr Spaß am Spiel habt.</p>
-      {{FEATURED}}
+      {{ROADMAP}}{{FEATURED}}
       <div class="ncard"><h4>✅ Was wir gebaut haben</h4><ul>
         <li>🎯 <b>Counter-Pick</b> — Matchup-Picks gegen das gegnerische Lineup</li>
         <li>📖 <b>Helden-Kodex</b> — Werte/Fähigkeiten/Perks aller 13 Helden aus den Spieldaten extrahiert und verifiziert (Stufe 1–15)</li>
         <li>💬 <b>Community</b> — Live-Chat, Tier-Votes, Tipps, Feedback (Auto-Übersetzung · 9 Sprachen)</li>
         <li>🔒 <b>Sicherheit</b> — Filter für Beleidigungen/persönliche Daten, Meldungen, gehärtete Sicherheit</li>
       </ul></div>
-      {{GAMEPATCH}}{{ROADMAP}}{{SITEUPDATES}}
+      {{GAMEPATCH}}{{SITEUPDATES}}
       <div class="ncard"><h4>🤝 Unser Versprechen</h4><ul>
         <li>Wird das Spiel gepatcht, spiegeln wir es schnell und genau wider — <b>auf Basis echter Spieldaten, nie geraten</b></li>
         <li>Wir arbeiten euer <b>Feedback und eure Tier-Votes</b> laufend in die Seite ein</li>
@@ -3872,14 +3894,14 @@ const NOTICE = {
   es:{ label:"Avisos", title:"Avisos", desc:"Noticias del sitio · hacia dónde vamos",
     html:`<div class="notice">
       <p class="nlead">Hola, soy <b>MAMMON</b>, creador y operador de este sitio — una <b>página de fans no oficial</b> para los amantes de RICOCHET SQUAD. Sigo puliendo información precisa y la comunidad para que disfrutes aún más del juego.</p>
-      {{FEATURED}}
+      {{ROADMAP}}{{FEATURED}}
       <div class="ncard"><h4>✅ Lo que hemos construido</h4><ul>
         <li>🎯 <b>Counter-pick</b> — picks según la alineación enemiga</li>
         <li>📖 <b>Códice de héroes</b> — stats/habilidades/ventajas de los 13 héroes extraídos y verificados de los datos del juego (nv. 1–15)</li>
         <li>💬 <b>Comunidad</b> — chat en vivo, votos de tier, consejos, feedback (traducción automática · 9 idiomas)</li>
         <li>🔒 <b>Seguridad</b> — filtros de groserías/datos personales, denuncias, seguridad reforzada</li>
       </ul></div>
-      {{GAMEPATCH}}{{ROADMAP}}{{SITEUPDATES}}
+      {{GAMEPATCH}}{{SITEUPDATES}}
       <div class="ncard"><h4>🤝 Nuestra promesa</h4><ul>
         <li>Cuando el juego recibe un parche, lo reflejamos rápido y con precisión — <b>con datos reales del juego, nunca suposiciones</b></li>
         <li>Seguimos integrando vuestro <b>feedback y votos de tier</b> en el sitio</li>
@@ -3894,14 +3916,14 @@ const NOTICE = {
   pt:{ label:"Avisos", title:"Avisos", desc:"Novidades do site · para onde vamos",
     html:`<div class="notice">
       <p class="nlead">Oi, eu sou o <b>MAMMON</b>, criador e operador deste site — um <b>site de fãs não oficial</b> para quem ama RICOCHET SQUAD. Sigo refinando informações precisas e a comunidade para você curtir o jogo ainda mais.</p>
-      {{FEATURED}}
+      {{ROADMAP}}{{FEATURED}}
       <div class="ncard"><h4>✅ O que já construímos</h4><ul>
         <li>🎯 <b>Counter pick</b> — picks certos para a formação inimiga</li>
         <li>📖 <b>Códex de heróis</b> — atributos/habilidades/vantagens dos 13 heróis extraídos e verificados dos dados do jogo (nv. 1–15)</li>
         <li>💬 <b>Comunidade</b> — chat ao vivo, votos de tier, dicas, feedback (tradução automática · 9 idiomas)</li>
         <li>🔒 <b>Segurança</b> — filtros de palavrões/dados pessoais, denúncias, segurança reforçada</li>
       </ul></div>
-      {{GAMEPATCH}}{{ROADMAP}}{{SITEUPDATES}}
+      {{GAMEPATCH}}{{SITEUPDATES}}
       <div class="ncard"><h4>🤝 Nossa promessa</h4><ul>
         <li>Quando o jogo recebe patch, refletimos rápido e com precisão — <b>com dados reais do jogo, nunca chutes</b></li>
         <li>Seguimos incorporando seu <b>feedback e votos de tier</b> ao site</li>
@@ -3916,14 +3938,14 @@ const NOTICE = {
   ru:{ label:"Новости", title:"Новости", desc:"Новости сайта · куда движемся",
     html:`<div class="notice">
       <p class="nlead">Привет, я <b>MAMMON</b>, создатель и оператор этого сайта — <b>неофициального фанатского сайта</b> для тех, кто любит RICOCHET SQUAD. Я продолжаю шлифовать точную информацию и сообщество, чтобы игра приносила ещё больше удовольствия.</p>
-      {{FEATURED}}
+      {{ROADMAP}}{{FEATURED}}
       <div class="ncard"><h4>✅ Что уже сделано</h4><ul>
         <li>🎯 <b>Контрпики</b> — подбор пиков под состав противника</li>
         <li>📖 <b>Кодекс героев</b> — характеристики/навыки/перки 13 героев, извлечённые и проверенные из данных игры (ур. 1–15)</li>
         <li>💬 <b>Сообщество</b> — живой чат, голоса за тиры, советы, отзывы (автоперевод · 9 языков)</li>
         <li>🔒 <b>Безопасность</b> — фильтры брани и личных данных, жалобы, усиленная защита</li>
       </ul></div>
-      {{GAMEPATCH}}{{ROADMAP}}{{SITEUPDATES}}
+      {{GAMEPATCH}}{{SITEUPDATES}}
       <div class="ncard"><h4>🤝 Наше обещание</h4><ul>
         <li>Когда игра получает патч, мы отражаем его быстро и точно — <b>по реальным данным игры, никаких догадок</b></li>
         <li>Мы продолжаем вплетать ваши <b>отзывы и голоса за тиры</b> в сайт</li>
@@ -3976,21 +3998,53 @@ const GAME_PATCH = {
 };
 /* 🚀 개발사 로드맵 — 개발사가 공식 디스코드(good-to-know)에서 밝힌 향후 계획. 추측 금지, 공식 발표만 반영. */
 const GAME_ROADMAP = {
-  head:{ ko:"🚀 개발사 로드맵 — 앞으로 나올 것", en:"🚀 Dev roadmap — what's coming", ja:"🚀 開発ロードマップ — 今後の予定", zh:"🚀 開發藍圖 — 即將登場" ,fr:"🚀 Feuille de route des devs — à venir",de:"🚀 Dev-Roadmap — was kommt",es:"🚀 Hoja de ruta de los devs — lo que viene",pt:"🚀 Roadmap dos devs — o que vem por aí",ru:"🚀 Роадмап разработчиков — что впереди"},
+  /* 2026-11-23 공식 디스코드 공지(Delta, "Development Update")를 우리 말로 정리한 것. 원문을 그대로 옮기지 않는다(§5-B).
+     이전 항목("새 영웅 계속 추가"·"우주선 빈 공간")은 이번 발표로 낡아서 뺐다 — 새 영웅은 보류.
+     다음 발표가 나오면 date·tiles 만 바꾼다. tiles 는 ko/en/ja/zh, 나머지 언어는 en 으로 떨어진다. */
+  date:"2026-11-23",
+  head:{ ko:"🚀 개발 소식 — 지금 만들고 있는 것", en:"🚀 Dev update — what's in the works", ja:"🚀 開発状況 — いま作っているもの", zh:"🚀 開發近況 — 正在製作的內容", fr:"🚀 Point dev — ce qui est en préparation", de:"🚀 Dev-Update — woran gearbeitet wird", es:"🚀 Novedades de desarrollo — en qué se trabaja", pt:"🚀 Novidades do desenvolvimento — no que estão trabalhando", ru:"🚀 Новости разработки — над чем идёт работа" },
+  lead:{ ko:"개발사가 11월 23일 공식 디스코드에 올린 개발 현황을 정리했어요.", en:"A summary of the development update the studio posted on the official Discord on Nov 23.", ja:"開発チームが11月23日に公式Discordで公開した開発状況をまとめました。", zh:"整理了開發團隊 11 月 23 日在官方 Discord 公布的開發近況。" },
+  more:{ ko:"공식 디스코드에서 원문 보기 ↗", en:"Read the original on the official Discord ↗", ja:"公式Discordで原文を見る ↗", zh:"到官方 Discord 看原文 ↗", fr:"Lire l'original sur le Discord officiel ↗", de:"Original im offiziellen Discord lesen ↗", es:"Leer el original en el Discord oficial ↗", pt:"Ler o original no Discord oficial ↗", ru:"Читать оригинал в официальном Discord ↗" },
   note:{ ko:"개발사 공식 안내(공식 디스코드) 기준 · 일정은 바뀔 수 있어요", en:"From the studio's official Discord · dates may change", ja:"開発チーム公式Discord基準 · 日程は変わる場合があります", zh:"依開發團隊官方 Discord · 日程可能變動" ,fr:"Depuis le Discord officiel du studio · dates susceptibles de changer",de:"Aus dem offiziellen Discord des Studios · Termine können sich ändern",es:"Del Discord oficial del estudio · las fechas pueden cambiar",pt:"Do Discord oficial do estúdio · as datas podem mudar",ru:"Из официального Discord студии · сроки могут измениться"},
-  items:{
-    ko:["🦸 <b>새 영웅</b> 계속 추가 — 히어로 슈터의 핵심이니까요",
-        "🚢 우주선 안 빈 공간도 일부 채울 예정 (새 확장은 없음)"],
-    en:["🦸 <b>New heroes</b> keep coming — core to a hero shooter",
-        "🚢 Some empty rooms on the ship will be filled (no new extensions)"],
-    ja:["🦸 <b>新ヒーロー</b>を継続追加 — ヒーローシューターの核心",
-        "🚢 宇宙船の空き部屋も一部オープン予定（新規拡張はなし）"],
-    zh:["🦸 <b>新英雄</b>持續推出 — 英雄射擊的核心",
-        "🚢 太空船的空房間也將部分開放（無新擴充）"]
-  }
+  quote:{ ko:"개발사는 일부 업데이트가 예상보다 오래 걸리고 있다는 점을 알고 있다며, 게임을 계속 발전시키겠다는 뜻과 함께 기다려 준 유저들에게 감사를 전했어요.",
+          en:"The studio acknowledged that some updates are taking longer than expected, said the game will keep evolving, and thanked players for sticking around.",
+          ja:"開発チームは、一部のアップデートに想定より時間がかかっていることを認めたうえで、ゲームを進化させ続けると述べ、待ってくれているプレイヤーに感謝を伝えました。",
+          zh:"開發團隊坦言部分更新花的時間比預期更久，並表示會持續讓遊戲進化，也感謝一路相伴的玩家。" },
+  tiles:[
+    { k:"year", ic:"tree", wide:1,
+      ko:{ t:"영웅 레벨·능력·특전 대개편", c:"올해 안", p:"영웅 성장 방식이 크게 바뀝니다. 지금처럼 체력과 공격력만 오르고 특전 8개 중 4개를 고르는 대신, <b>특성 트리</b>로 영웅을 여러 방향으로 키우게 돼요. 나만의 빌드와 플레이 스타일을 더 자유롭게 만들 수 있게 하는 것이 목표예요." },
+      en:{ t:"Hero levels, abilities & perks overhaul", c:"This year", p:"Hero progression is getting a major redesign. Instead of just raising health and damage and picking 4 of 8 perks, you'll grow each hero in different directions through a <b>talent tree</b>. The goal is more freedom to create your own builds and playstyles." },
+      ja:{ t:"ヒーローのレベル・アビリティ・パーク大改修", c:"年内", p:"ヒーロー育成が大きく作り直されます。体力とダメージが上がり、8個のパークから4個を選ぶだけの今の仕組みに代わって、<b>タレントツリー</b>でヒーローをさまざまな方向に育てられるようになります。自分だけのビルドやプレイスタイルを、より自由に作れるようにするのが狙いです。" },
+      zh:{ t:"英雄等級、技能與符文大改版", c:"今年內", p:"英雄成長系統將大幅重製。不再只是提升生命與傷害、從 8 個符文中選 4 個，而是透過<b>天賦樹</b>把英雄往不同方向培養。目標是讓大家更自由地打造自己的配置與玩法。" } },
+    { k:"prep", ic:"gift",
+      ko:{ t:"시즌 이벤트", c:"준비 중", p:"다가오는 연말을 맞아 새 콘텐츠를 준비하고 있어요. 블랙 프라이데이와 크리스마스에 <b>새 스킨</b>과 <b>특별 상품</b>이 나올 예정이에요." },
+      en:{ t:"Seasonal events", c:"In preparation", p:"New content is on the way for the holidays — expect <b>new skins</b> and <b>special offers</b> for Black Friday and Christmas." },
+      ja:{ t:"シーズンイベント", c:"準備中", p:"年末に向けて新コンテンツを準備中。ブラックフライデーとクリスマスには<b>新スキン</b>と<b>特別オファー</b>が登場する予定です。" },
+      zh:{ t:"季節活動", c:"準備中", p:"正在為即將到來的節日準備新內容。黑色星期五與聖誕節預計推出<b>新造型</b>與<b>特別優惠</b>。" } },
+    { k:"q1", ic:"clan",
+      ko:{ t:"클랜 시스템", c:"2027년 1분기", p:"지금은 <b>설계 단계</b>예요. 개발과 첫 출시는 <b>2027년 1분기</b>로 계획돼 있고, 클랜 리더들과 함께 기능을 다듬고 있어요." },
+      en:{ t:"Clan system", c:"Q1 2027", p:"Currently in the <b>design stage</b>. Development and the first release are planned for <b>Q1 2027</b>, shaped together with clan leaders." },
+      ja:{ t:"クランシステム", c:"2027年 第1四半期", p:"現在は<b>設計段階</b>。開発と最初のリリースは<b>2027年第1四半期</b>の予定で、クランリーダーたちと一緒に形にしています。" },
+      zh:{ t:"公會系統", c:"2027 年第一季", p:"目前處於<b>設計階段</b>，開發與首次推出預定在 <b>2027 年第一季</b>，並與各公會會長一起打磨這項功能。" } },
+    { k:"wip", ic:"sprout",
+      ko:{ t:"신규 유저 경험 · 게임 성장", c:"개선 중", p:"게임을 시작한 첫 몇 시간·며칠의 경험(처음 안내, 초반 성장, 게임 내 경제)을 다듬고 있어요. 기존 유저 눈에는 덜 띄지만, 새 유저가 더 많이 남아야 <b>매칭이 좋아지고 경기가 더 치열해져요</b>." },
+      en:{ t:"New player experience & growth", c:"In progress", p:"The first hours and days of play are being improved — onboarding, early progression and the game economy. Less visible to veterans, but keeping more new players means <b>better matchmaking and more competitive matches</b> for everyone." },
+      ja:{ t:"新規プレイヤー体験とゲームの成長", c:"改善中", p:"始めて最初の数時間・数日の体験（導入、序盤の成長、ゲーム内経済）を改善しています。ベテランには見えにくい作業ですが、新規プレイヤーが定着すれば<b>マッチングが良くなり、より競り合う試合</b>が増えます。" },
+      zh:{ t:"新手體驗與遊戲成長", c:"改善中", p:"正在改善剛開始遊玩的最初幾小時、幾天的體驗（新手引導、前期成長、遊戲經濟）。老玩家可能不太有感，但留住更多新玩家，<b>配對會更好、對戰也更有競爭性</b>。" } },
+    { k:"hold", ic:"hero",
+      ko:{ t:"새 영웅", c:"보류", p:"새 영웅 개발은 <b>잠시 멈춘 상태</b>예요. 개발사는 꼭 다시 돌아오고 싶다고 밝혔고, <b>2027년 1분기 말</b>까지 이 결정을 다시 검토한다고 해요." },
+      en:{ t:"New heroes", c:"On hold", p:"New hero development is <b>paused for now</b>. The studio says it absolutely wants to return to it and will revisit the decision by the <b>end of Q1 2027</b>." },
+      ja:{ t:"新ヒーロー", c:"保留", p:"新ヒーローの開発は<b>いったん保留</b>です。開発チームは必ず再開したいとしており、<b>2027年第1四半期の終わり</b>までにこの判断を見直すとのことです。" },
+      zh:{ t:"新英雄", c:"暫緩", p:"新英雄的開發<b>目前暫緩</b>。開發團隊表示一定想重新啟動，並會在 <b>2027 年第一季結束前</b>重新評估這個決定。" } }
+  ]
 };
 /* 🆕 사이트 주요 업데이트 로그 (최신이 위) — 업데이트할 때마다 맨 위에 항목 하나만 추가 */
 const SITE_UPDATES = [
+  { date:"2026-11-23",
+    ko:"🚀 <b>개발사 개발 소식</b>을 공지 맨 위에 정리했어요 — 영웅 성장 대개편(특성 트리 · 올해 안), 클랜 시스템(2027년 1분기 계획), 연말 이벤트, 새 영웅 개발 보류. 11월 23일 공식 디스코드 발표 기준이에요",
+    en:"🚀 The studio's <b>development update</b> is now summarized at the top of the Notice tab — hero progression overhaul (talent tree, this year), clan system (planned for Q1 2027), holiday events, and new heroes on hold. Based on the Nov 23 post on the official Discord",
+    ja:"🚀 開発チームの<b>開発状況</b>をお知らせの一番上にまとめました — ヒーロー育成の大改修（タレントツリー・年内）、クランシステム（2027年第1四半期予定）、年末イベント、新ヒーロー開発は保留。11月23日の公式Discord発表に基づきます",
+    zh:"🚀 已把開發團隊的<b>開發近況</b>整理在公告最上方 — 英雄成長大改版（天賦樹、今年內）、公會系統（預定 2027 年第一季）、年末活動、新英雄開發暫緩。依 11 月 23 日官方 Discord 公告整理" },
   { date:"2026-10-17",
     ko:"🏆 <b>아시아 컵</b>이 다시 열려요 — <b>10월 24일 (토) 저녁 8시</b>, 접수 마감 10월 22일 (목). 조별 리그 → 4강 토너먼트(3판 2선승), 맵·모드 올랜덤. 1~3위 팀 전원에게 게임 내 태그와 배너, MVP에게 태그와 배너를 개발사가 줍니다. 상단 <b>대회</b> 메뉴에서 신청하세요",
     en:"🏆 The <b>Asia Cup</b> is back — <b>Saturday, Oct 24, 8 PM KST</b>, sign-ups close Oct 22 (Thu). Group stage → 4-team knockout (best of 3), all random maps and modes. Every player on the top 3 teams gets an in-game tag and banner, and the MVP gets a tag and banner, from the devs. Sign up in the <b>Cup</b> menu at the top",
@@ -4444,12 +4498,23 @@ function ncardPatch(){
   return `<div class="ncard" id="gamepatch"><h4>${g.head[L]||g.head.ko} <span class="patchver">${g.ver}</span><span class="patchdate">${g.date}</span></h4>${pimg}<ul>${items}</ul>`
     +`${bal}${link}</div>`;
 }
+/* 개발 소식 카드 아이콘 — 아이콘 표준(24 격자·얇은 선)대로. hero 는 IC.hero 를 다시 쓴다 */
+const DEV_IC = {
+  tree:'<svg class="ndico" viewBox="0 0 24 24"><circle cx="12" cy="5.2" r="2"/><circle cx="6" cy="18.6" r="2"/><circle cx="18" cy="18.6" r="2"/><path d="M12 7.2v4.3M12 11.5l-5 5.4M12 11.5l5 5.4"/></svg>',
+  gift:'<svg class="ndico" viewBox="0 0 24 24"><rect x="4" y="9" width="16" height="4" rx="1"/><path d="M5.5 13v6.5h13V13"/><line x1="12" y1="9" x2="12" y2="19.5"/><path d="M12 9C11 6 7.5 5 7.5 7.2 7.5 8.5 9.5 9 12 9zM12 9c1-3 4.5-4 4.5-1.8C16.5 8.5 14.5 9 12 9z"/></svg>',
+  clan:'<svg class="ndico" viewBox="0 0 24 24"><path d="M12 3l7 2.8v4.7c0 4.4-3 8-7 9.2-4-1.2-7-4.8-7-9.2V5.8z"/><path d="M12 8v7M8.8 11.5h6.4"/></svg>',
+  sprout:'<svg class="ndico" viewBox="0 0 24 24"><path d="M12 20v-8"/><path d="M12 12c0-3.5-2.5-5.5-6.5-5.5 0 3.8 2.5 5.5 6.5 5.5z"/><path d="M12 14.5c0-3 2.3-5 6-5 0 3.4-2.3 5-6 5z"/><line x1="8" y1="20" x2="16" y2="20"/></svg>'
+};
 function ncardRoadmap(){
-  const g=GAME_ROADMAP, L=LANG;
-  const items=(g.items[L]||g.items.en||g.items.ko).map(x=>`<li>${x}</li>`).join("");
-  return `<div class="ncard"><h4>${g.head[L]||g.head.ko}</h4>`
-    +`<ul>${items}</ul>`
-    +`<p style="margin-top:8px;font-size:11px;opacity:.6">${g.note[L]||g.note.en||g.note.ko}</p></div>`;
+  const g=GAME_ROADMAP, L=LANG, pick=o=>o[L]||o.en||o.ko;
+  const ico=k=> k==="hero" ? IC.hero.replace('class="nico"','class="ndico"') : (DEV_IC[k]||"");
+  const tiles=g.tiles.map(t=>{ const x=pick(t);
+    return `<div class="ndevit k-${t.k}${t.wide?" wide":""}"><div class="ndevtop"><span class="ndevic">${ico(t.ic)}</span><h5>${x.t}</h5><span class="ndevchip">${x.c}</span></div><p>${x.p}</p></div>`;
+  }).join("");
+  return `<section class="ncard ndev" id="devnews"><h4>${pick(g.head)} <span class="patchdate">${g.date}</span></h4>`
+    +`<p class="ndevlead">${pick(g.lead)}</p><div class="ndevgrid">${tiles}</div>`
+    +`<p class="ndevquote">${pick(g.quote)}</p>`
+    +`<div class="ndevfoot"><a href="https://discord.gg/ricochetsquad" target="_blank" rel="noopener noreferrer">${pick(g.more)}</a><span>${pick(g.note)}</span></div></section>`;
 }
 function ncardUpdates(){
   const L=LANG, head={ko:"🆕 사이트 업데이트",en:"🆕 Site updates",ja:"🆕 サイト更新",zh:"🆕 網站更新",fr:"🆕 Nouveautés du site",de:"🆕 Website-Updates",es:"🆕 Novedades del sitio",pt:"🆕 Novidades do site",ru:"🆕 Обновления сайта"}[L]||"🆕 사이트 업데이트";
@@ -5272,7 +5337,7 @@ if("serviceWorker" in navigator){
 }
 
 /* ════════ 사이트 버전 (배포 반영 확인 · 제보 버전 식별용) ════════ */
-const SITE_VERSION = "2026.11.10-a";
+const SITE_VERSION = "2026.11.23-a";
 function showVersion(){ const v=document.getElementById("verTag"); if(v) v.textContent="v"+SITE_VERSION; }
 if(document.readyState==="loading") document.addEventListener("DOMContentLoaded", showVersion);
 else showVersion();
