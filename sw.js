@@ -26,8 +26,10 @@ self.addEventListener("fetch", e => {
   if (req.mode === "navigate") {
     e.respondWith(
       fetch(req).then(res => {
-        const copy = res.clone();
-        caches.open(CACHE).then(c => c.put("/index.html", copy)).catch(() => {});
+        if (res.ok) {   // 오류 페이지(404·5xx)가 오프라인용 사본을 덮지 않게
+          const copy = res.clone();
+          caches.open(CACHE).then(c => c.put("/index.html", copy)).catch(() => {});
+        }
         return res;
       }).catch(() => caches.match("/index.html"))
     );
@@ -36,8 +38,10 @@ self.addEventListener("fetch", e => {
   // 정적 파일(아이콘·manifest): 캐시 우선 → 없으면 네트워크
   e.respondWith(
     caches.match(req).then(hit => hit || fetch(req).then(res => {
-      const copy = res.clone();
-      caches.open(CACHE).then(c => c.put(req, copy)).catch(() => {});
+      if (res.ok) {   // 실패한 응답은 저장하지 않는다(한 번 404 나면 계속 404 로 남던 것)
+        const copy = res.clone();
+        caches.open(CACHE).then(c => c.put(req, copy)).catch(() => {});
+      }
       return res;
     }))
   );
