@@ -1,4 +1,6 @@
 # 대회 결과 파일(mvp.json · hall.json)과 tools/ 만 바뀐 커밋은 다시 배포하지 않는다.
 # 사이트는 이 파일들을 저장소 원본 주소에서 직접 읽으므로 재배포가 필요 없다.
+# 오래 배포하지 않으면 넷리파이 캐시가 지워져 CACHED_COMMIT_REF 가 새 커밋과 같아진다(그대로 두면 늘 "바뀐 것 없음").
+# 그때는 바로 앞 커밋과 비교한다.
 [build]
-  ignore = "git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- . ':(exclude)mvp.json' ':(exclude)hall.json' ':(exclude)tools'"
+  ignore = "B=$CACHED_COMMIT_REF; if [ -z \"$B\" ] || [ \"$B\" = \"$COMMIT_REF\" ]; then B=$COMMIT_REF~1; fi; git diff --quiet $B $COMMIT_REF -- . ':(exclude)mvp.json' ':(exclude)hall.json' ':(exclude)tools'"
