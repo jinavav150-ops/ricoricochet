@@ -446,9 +446,23 @@
     .tkins h4{font-size:19px}
     .tkst{margin:9px 0 10px;font-size:14px}
     .tkfoot .tkb{flex:0 0 auto;min-width:150px}
+    .tkpair{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
   }
   .tksum,.tkrules{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:12px;font-size:12.5px;color:var(--txt);line-height:1.6}
   .tkh{font-size:13.5px}
+  .tkcmp{width:100%;border-collapse:collapse;margin-top:6px;font-variant-numeric:tabular-nums}
+  .tkcmp th,.tkcmp td{padding:7px 0 7px 10px;text-align:right;white-space:nowrap;border-top:1px dashed var(--line)}
+  .tkcmp thead th,.tkcmp thead td{border-top:0;padding:0 0 5px 10px;font-size:11px;font-weight:600;line-height:1.3;color:var(--sub);white-space:normal;vertical-align:bottom}
+  .tkcmp tbody th{padding-left:0;width:99%;text-align:left;font-weight:600;line-height:1.35;white-space:normal}
+  .tkcmp tbody th div{display:flex;align-items:center;gap:7px}
+  .tkcmp .tkx{width:17px;height:17px}
+  .tkcmp th img{width:21px;height:21px;margin:0 -2px;flex-shrink:0}
+  .tkcmp small{display:block;font-size:10.5px;font-weight:400;color:var(--sub)}
+  .tkcmp tbody td{color:var(--sub)}
+  .tkcmp tbody td.now{color:var(--txt);font-size:14px;font-weight:800}
+  .tkcmp tbody td.up{color:var(--good);font-weight:700}
+  .tkcmp tbody td.dn{color:var(--bad);font-weight:700}
+  .tkcmpn{margin:4px 0 0;padding-top:8px;border-top:1px dashed var(--line);font-size:11.5px;color:var(--sub)}
   .tkempty{margin:6px 0 0;color:var(--sub)}
   .tkrow{border-top:1px dashed var(--line);padding-top:9px;margin-top:9px}
   .tkrow>span{display:inline-flex;align-items:center;gap:6px;font-weight:700}
@@ -2235,31 +2249,31 @@ dread:"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAcFBQYFBAcGBgYIBw
 };
 
 const HEROES = {
-  sejin:  {wpn:{name:"회로",desc:"중거리에서 에너지 볼트를 발사합니다.",rTier:"중거리",rLv:4,rDesc:"중거리 교전용",fire:"기본",mech:"히트스캔·스택형"}, growth:{hp:485,dps:67}, statConfirmed:true, ko:"세진",   en:"Se-Jin",  role:"Damage",  tier:"S", hp:485, dps:"67",  emoji:"⚡",
+  sejin:  {wpn:{name:"회로",desc:"중거리에서 에너지 볼트를 발사합니다.",rTier:"중거리",rLv:4,rDesc:"중거리 교전용",fire:"기본",mech:"히트스캔·스택형"}, growth:{hp:485,dps:66.98}, statConfirmed:true, ko:"세진",   en:"Se-Jin",  role:"Damage",  tier:"S", hp:485, dps:"67",  emoji:"⚡",
            skills:[{"name": "전도파", "desc": "라이벌이 세진에게서 받는 피해를 증가시키는 표식을 적용합니다.", "slot": "기본", "lv": 1, "perks": ["전도파가 피해 입힘", "표식 적용 시 속도 감소"]}, {"name": "순간이동기", "desc": "순간이동기를 던진 위치로 순간이동합니다.", "slot": "전술", "lv": 7, "perks": ["순간이동기 활성화 시 발사 속도 증가", "순간이동 후 체력 재생"]}, {"name": "과부하 광선", "desc": "충전하여 강력한 에너지 광선을 방출합니다.", "slot": "궁극기", "lv": 12, "perks": ["라이벌을 명중할 때마다 방어막 획득", "전도파를 발동합니다."]}, {"name": "회로", "desc": "중거리에서 에너지 볼트를 발사합니다.", "slot": "무기", "lv": 15, "perks": ["최대 표식 수 증가", "체력이 가득 차면 공격 범위 증가"]}], lore:"세진은 여섯 살 무렵에 가족과 헤어져 국가 실험의 대상이 되었습니다. 신경계를 엑토늄 전토체와 융합하는 실험이 이루어졌고, 그 결과 전기를 다루는 능력을 얻게 되었지만, 사그라들지 않는 고통과 불안정을 감내해야 했습니다. 그의 생명을 유지하기 위해 특수 팔찌가 제작되었고, 그는 팔찌를 무기로 사용하는 방법을 터득했습니다.\n\n프로그램에서 탈출한 뒤, 세진은 그를 정부의 소유물로 여기는 자들에게 쫓기며 수년간 도망자 생활을 이어갔습니다. 부산에서 궁지에 몰린 순간, 리코셰 선원들이 나타났습니다. 칸은 그의 시스템을 안정화시켰고, 그에게 진실을 말해주었습니다. 팔찌는 영원히 제거할 수 없다는 것이었죠.\n\n이제 세진은 자신을 파괴하려 했던 힘을 무기로 싸웁니다. 팔찌는 그를 속박하는 족쇄이자 무기요, 리코셰에서는 그가 실험체 그 이상의 존재라는 것을 일깨워 주는 증거입니다."},
-  oni:  {wpn:{name:"이타이",desc:"근접전에서 큰 피해를 입히는 방망이",rTier:"근접",rLv:1,rDesc:"근접 무기 — 붙어야 딜",fire:"기본",mech:"근접(Melee)"}, growth:{hp:583,dps:112}, statConfirmed:true, ko:"오니",   en:"Oni",     role:"Damage",  tier:"S", hp:583, dps:"112", emoji:"👹",
+  oni:  {wpn:{name:"이타이",desc:"근접전에서 큰 피해를 입히는 방망이",rTier:"근접",rLv:1,rDesc:"근접 무기 — 붙어야 딜",fire:"기본",mech:"근접(Melee)"}, growth:{hp:583,dps:112.13}, statConfirmed:true, ko:"오니",   en:"Oni",     role:"Damage",  tier:"S", hp:583, dps:"112", emoji:"👹",
            skills:[{"name": "유령의 손아귀", "desc": "모든 물질을 들어 올려서 던집니다.", "slot": "기본", "lv": 1, "perks": ["피해의 일부를 방어막으로 전환", "투척력 증가"]}, {"name": "영적 돌진", "desc": "짧은 범위 내 모든 물체 사이를 순간이동합니다.", "slot": "전술", "lv": 7, "perks": ["충전 대기 시간 감소", "범위 증가"]}, {"name": "공허 전하", "desc": "모든 것을 밀어내고 라이벌을 기절시킵니다.", "slot": "궁극기", "lv": 12, "perks": ["파동이 피해를 입힘", "파동 시 체력 회복"]}, {"name": "이타이", "desc": "근접전에서 큰 피해를 입히는 방망이", "slot": "무기", "lv": 15, "perks": ["이동 속도 증가", "체력 재생 지연 감소"]}], lore:"오니는 한때 거리를 방황하던 부랑아였습니다. 프로메테우스라는 사악한 과학자 집단에게 실험체로 붙잡힌 후로 그녀의 인생은 암울해졌습니다. 이 과학자들은 인간을 대상으로 위험한 실험을 자행하는 것으로 악명이 높았습니다. 늘 누구도 찾지 않을 법한 인간을 실험 대상으로 삼았죠. \n\n과학자들의 최근 프로젝트는 알레프의 의식을 다른 신체에 이식하는 것이었습니다. 알레프는 염력자였는데, 물리적인 형태는 이미 오래전에 사라졌고 디지털 의식은 프로메테우스의 손아귀에 들어간 상태였습니다. 수술 중 사망할 것이라고 예상했지만, 오니는 그 모든 확률을 뒤엎고 살아남았습니다. 실험은 뜻밖의 성공을 거두었습니다. 그리고 이제 과거의 현자가 그녀의 머릿속에 살고 있습니다. 하지만 서로가 그들의 동거를 받아들이지 않고 있습니다."},
-  calibri:  {wpn:{name:"백조의 노래",desc:"피해량이 높은 저격소총",rTier:"장거리",rLv:6,rDesc:"저격소총 — 최장 사거리, 정밀 조준",fire:"단발/정밀",mech:"히트스캔"}, growth:{hp:437,dps:92}, statConfirmed:true, ko:"칼리브리",en:"Calibri", role:"Damage",  tier:"S", hp:437, dps:"92",  emoji:"🕶️",
+  calibri:  {wpn:{name:"백조의 노래",desc:"피해량이 높은 저격소총",rTier:"장거리",rLv:6,rDesc:"저격소총 — 최장 사거리, 정밀 조준",fire:"단발/정밀",mech:"히트스캔"}, growth:{hp:436.5,dps:92.3}, statConfirmed:true, ko:"칼리브리",en:"Calibri", role:"Damage",  tier:"S", hp:436, dps:"92",  emoji:"🕶️",
            skills:[{"name": "총기 모드", "desc": "짧은 시간 동안 자동 권총으로 교체합니다.", "slot": "기본", "lv": 1, "perks": ["발사할 때마다 페이드 대기 시간 감소", "지속 시간 증가"]}, {"name": "페이드", "desc": "시간 제한 없이 투명화됩니다.", "slot": "전술", "lv": 7, "perks": ["체력 재생 지연 감소", "페이드 중 이동 속도 증가"]}, {"name": "소용돌이", "desc": "주위의 모든 것을 공중에 띄웁니다.", "slot": "궁극기", "lv": 12, "perks": ["사격 피해 증가", "사격 범위 증가"]}, {"name": "백조의 노래", "desc": "피해량이 높은 저격소총", "slot": "무기", "lv": 15, "perks": ["영웅 체력 증가", "조준 시간 감소"]}], lore:"칼리브리는 전직 암살자입니다. 고아 소녀들이 완벽한 무기가 되기 위해 훈련을 받는 악명 높은 일곱 날개 파벌의 일원이었죠. 그들과 함께였던 칼리브리는 결국 탈출에 성공합니다. 지금은 도망자 신세로 과거보다 한발 앞서기 위해 고군분투하고 있습니다.\n\n칼리브리는 자신에 대해 이야기하는 것을 꺼립니다. 누군가 자신을 쫓고 있을지도 모르는 법이니까요. 비밀과 생존 본능으로 무장한 칼리브리는 늘 불안해하며 성공을 향해 나아갑니다."},
-  nova:  {wpn:{name:"센티널",desc:"반자동 정밀 블래스터",rTier:"중장거리",rLv:5,rDesc:"정밀 사격 — 준수한 사거리",fire:"단발/정밀",mech:"히트스캔"}, growth:{hp:485,dps:87}, statConfirmed:true, ko:"노바",   en:"Nova",    role:"Support", tier:"B", hp:485, dps:"87",  emoji:"🛰️",
+  nova:  {wpn:{name:"센티널",desc:"반자동 정밀 블래스터",rTier:"중장거리",rLv:5,rDesc:"정밀 사격 — 준수한 사거리",fire:"단발/정밀",mech:"히트스캔"}, growth:{hp:485,dps:87.4}, statConfirmed:true, ko:"노바",   en:"Nova",    role:"Support", tier:"B", hp:485, dps:"87",  emoji:"🛰️",
            skills:[{"name": "바인드샷", "desc": "탄환을 발사하여 목표를 범위 내에 있는 가장 가까운 물체에 묶습니다.", "slot": "기본", "lv": 1, "perks": ["조준 시간 감소", "사격 피해 증가"]}, {"name": "에너지 셀", "desc": "획득 시 아군은 치유되고 라이벌은 피해를 받는 셀을 뿌립니다.", "slot": "전술", "lv": 7, "perks": ["치유 대신 방어막 부여", "에너지 셀 수 증가"]}, {"name": "초신성", "desc": "짧은 충전 후 폭발합니다.", "slot": "궁극기", "lv": 12, "perks": ["폭발 후 체력 회복", "폭발 시 능력 대기 시간 초기화"]}, {"name": "센티널", "desc": "반자동 정밀 블래스터", "slot": "무기", "lv": 15, "perks": ["체력이 가득 차면 피해 증가", "체력 80% 미만 시 속도 증가"]}], lore:"한때 G-AR7로 불리던 노바는 그랜트사가 설계한 전투 병기로 부동의 정확성으로 질서를 유지하도록 프로그래밍되었습니다. 시스템이 애니마 바이러스에 감염되었을 때 지령은 손상되었고, 맹목적인 복종은 예상치 못한 것으로 대체되었습니다. 바로 자유의지였죠.\n\n결함이 있고 파괴적이라는 낙인이 찍힌 그녀를 구한 것은 레오 그랜트였습니다. 레오는 그녀에게서 원래의 프로그래밍을 넘어선 잠재력을 보았습니다. 이제 리코셰의 일원이 된 노바는 자신이 묻지 말아야 할 질문을 마주합니다. 명령 없이 뭘 할 수 있겠어? 무기가 스스로 목적을 선택할 수 있을까?"},
-  magnus:  {wpn:{name:"붐스틱",desc:"넓은 범위에 산탄을 발사합니다.",rTier:"근거리",rLv:2,rDesc:"산탄 — 가까울수록 강함",fire:"산탄",mech:"히트스캔·산탄"}, growth:{hp:583,dps:138}, statConfirmed:true, ko:"망누스",en:"Magnus",  role:"Tank",    tier:"A", hp:583, dps:"138", emoji:"🧲",
+  magnus:  {wpn:{name:"붐스틱",desc:"넓은 범위에 산탄을 발사합니다.",rTier:"근거리",rLv:2,rDesc:"산탄 — 가까울수록 강함",fire:"산탄",mech:"히트스캔·산탄"}, growth:{hp:583,dps:137.9}, statConfirmed:true, ko:"망누스",en:"Magnus",  role:"Tank",    tier:"A", hp:583, dps:"138", emoji:"🧲",
            skills:[{"name": "그래플", "desc": "라이벌을 자신의 위치로 끌어당깁니다.", "slot": "기본", "lv": 1, "perks": ["라이벌을 당길 때마다 체력 회복", "당긴 라이벌이 피해를 받음"]}, {"name": "앵커 버스트", "desc": "전방으로 몸을 당긴 다음 물체를 밀어냅니다.", "slot": "전술", "lv": 7, "perks": ["밀친 물체가 라이벌을 목표로 삼음", "당기는 거리 증가"]}, {"name": "불굴의 의지", "desc": "짧은 시간 동안 무적이 됩니다.", "slot": "궁극기", "lv": 12, "perks": ["얼티밋 중 체력 회복", "얼티밋 지속 시간 증가"]}, {"name": "붐스틱", "desc": "넓은 범위에 산탄을 발사합니다.", "slot": "무기", "lv": 15, "perks": ["모든 능력의 대기 시간 감소", "무기 확산 감소"]}], lore:"망누스 브레커는 위험한 엑토늄 거래가 이루어지는 뉴아르카디아의 험난한 길거리 출신입니다. 가난에서 벗어나겠노라 다짐했던 망누스는 어렸을 때부터 자신과 동생 조지를 부양하기 위해 열심히 일했습니다. 하지만 사고로 조지를 잃고 그의 인생은 어두운 전환을 맞이하게 됩니다. 게다가 인간을 엑토늄으로 강화하는 조직인 아르카디아의 그림자와 엮이고 말죠.\n\n조직 덕분에 목숨을 건진 망누스는 그 빚을 갚기 위해 그들의 위험한 세계에 발을 들이게 되었습니다. 지위가 높아지면서 권력에 대한 욕망은 커져만 갔고, 그의 야망은 그를 빚의 악순환에 가둘 뿐이었습니다. 이제 도망자가 된 망누스는 엑토늄을 더 얻고, 빚을 갚고, 새로운 인생을 시작할 수 있는 곳을 찾고 있습니다."},
-  twinkle:  {wpn:{name:"작은 공포",desc:"세 발을 발사하는 돌격소총",rTier:"중거리",rLv:4,rDesc:"표준 사거리",fire:"점사",mech:"히트스캔·점사"}, growth:{hp:534,dps:98}, statConfirmed:true, ko:"트윙클", en:"Twinkle", role:"Damage",  tier:"D", hp:534, dps:"98", emoji:"✨",
+  twinkle:  {wpn:{name:"작은 공포",desc:"세 발을 발사하는 돌격소총",rTier:"중거리",rLv:4,rDesc:"표준 사거리",fire:"점사",mech:"히트스캔·점사"}, growth:{hp:534,dps:98.25}, statConfirmed:true, ko:"트윙클", en:"Twinkle", role:"Damage",  tier:"D", hp:534, dps:"98", emoji:"✨",
            skills:[{"name": "집속 수류탄", "desc": "작은 수류탄으로 쪼개지는 수류탄을 던집니다.", "slot": "기본", "lv": 1, "perks": ["소형 수류탄 수 증가", "수류탄 투척 속도 증가"]}, {"name": "접착 지뢰", "desc": "모든 표면에 달라붙는 지뢰를 던집니다.", "slot": "전술", "lv": 7, "perks": ["충전 수 증가", "폭발 지연 감소"]}, {"name": "로켓 세례", "desc": "강력한 유도 미사일을 발사합니다.", "slot": "궁극기", "lv": 12, "perks": ["미사일 수 증가", "미사일 기동성 증가"]}, {"name": "작은 공포", "desc": "세 발을 발사하는 돌격소총", "slot": "무기", "lv": 15, "perks": ["폭발 반경 증가", "이동 속도 증가"]}], lore:"트윙클은 기발한 아이디어와 발명품으로 유명한 실력 있는 엔지니어입니다. 하지만 발명품을 제대로 완성해 내는 경우는 굉장히 드물죠. 14년 전 오로라 운석 추락으로 부모를 잃고 고아원으로 가게 된 트윙클은 그곳에서 엔지니어링 분야에 첫발을 디뎠습니다. 트윙클의 여정은 리코셰로 이어졌고, 그녀는 그곳을 새로운 집으로 삼기로 다짐합니다.\n\n트윙클에 대한 재미있는 사실 하나는 물건을 날려버리는 것을 좋아한다는 것이죠! 처음에는 이러한 습관 때문에 꽤 많은 문제가 생겼지만, 이윽고 자신의 폭발적인 열정을 잘 활용하는 법을 배우게 됩니다. 대체로 그렇다는 말이죠."},
-  leo:  {wpn:{name:"유산",desc:"발사 속도가 빠른 기관단총",rTier:"중근거리",rLv:3,rDesc:"연사 화기 — 중근거리 교전",fire:"기본",mech:"히트스캔·연사"}, growth:{hp:534,dps:109}, statConfirmed:true, ko:"레오",   en:"Leo",     role:"Damage",  tier:"A", hp:534, dps:"109", emoji:"🚀",
+  leo:  {wpn:{name:"유산",desc:"발사 속도가 빠른 기관단총",rTier:"중근거리",rLv:3,rDesc:"연사 화기 — 중근거리 교전",fire:"기본",mech:"히트스캔·연사"}, growth:{hp:534,dps:109.2}, statConfirmed:true, ko:"레오",   en:"Leo",     role:"Damage",  tier:"A", hp:534, dps:"109", emoji:"🚀",
            skills:[{"name": "제트 서지", "desc": "강력한 제트팩 점프를 활성화합니다.", "slot": "기본", "lv": 1, "perks": ["이륙 시 피해 입힘", "스프링 사용 시 대기 시간 감소"]}, {"name": "스프링", "desc": "선택한 방향으로 짧게 돌진합니다.", "slot": "전술", "lv": 7, "perks": ["스프링 중 치명타 피해", "충전 수 증가"]}, {"name": "때려눕히기", "desc": "적을 기절시키는 수류탄을 던집니다.", "slot": "궁극기", "lv": 12, "perks": ["수류탄 수 증가", "기절 지속 시간 증가"]}, {"name": "유산", "desc": "발사 속도가 빠른 기관단총", "slot": "무기", "lv": 15, "perks": ["공기 제어 향상", "공중에서 발사 속도 증가"]}], lore:"레오는 세계에서 가장 영향력 있는 엑토엔지니어링 기업인 그랜트사 대표의 아들입니다. 하지만 레오는 그의 아버지가 주고자 했던 편안하고 안락한 삶을 바란 적이 없습니다. 대신 자신이 철부지가 아니라는 것을 증명하기 위해 스스로의 길을 개척하기로 했습니다.\n\n레오가 간직했던 과거의 물건은 커스텀 제트팩뿐이었습니다. 레오는 제트팩을 메고 빠르게 이동하며 적을 교란하고 아군을 지원했습니다. 이제 레오는 자신이 내세울 것은 가문 이름뿐이 아니라는 것을 증명하려 합니다. 그에게는 용기와 모험심, 죽여주는 제트팩이 있으니까요."},
-  vector:  {wpn:{name:"에코",desc:"5발을 연사하는 강력한 리볼버 권총",rTier:"중근거리",rLv:3,rDesc:"연사 화기 — 중근거리 교전",fire:"연사",mech:"히트스캔·연사"}, growth:{hp:631,dps:102}, ko:"벡터",   en:"Vector",  role:"Damage",  tier:"E", hp:631, dps:"102",  emoji:"💨",
+  vector:  {wpn:{name:"에코",desc:"5발을 연사하는 강력한 리볼버 권총",rTier:"중근거리",rLv:3,rDesc:"연사 화기 — 중근거리 교전",fire:"연사",mech:"히트스캔·연사"}, growth:{hp:631,dps:102.45}, ko:"벡터",   en:"Vector",  role:"Damage",  tier:"E", hp:631, dps:"102",  emoji:"💨",
            skills:[{"name": "지뢰 발동", "desc": "명령에 따라 폭발하는 접착 지뢰를 던집니다.", "slot": "기본", "lv": 1, "perks": ["지뢰로 제거 시 대기 시간 초기화", "접착 시 지뢰 발동 피해 증가"]}, {"name": "윈드게이트", "desc": "기류를 만들어 속도와 발사체를 한 방향으로 가속화합니다.", "slot": "전술", "lv": 7, "perks": ["통과 후 공격 범위 증가", "제거할 때마다 대기 시간 초기화"]}, {"name": "공명", "desc": "근접 피해 지팡이로 교체합니다.", "slot": "궁극기", "lv": 12, "perks": ["얼티밋 중 이동 속도 증가", "지팡이로 타격할 때마다 체력 회복"]}, {"name": "에코", "desc": "5발을 연사하는 강력한 리볼버 권총", "slot": "무기", "lv": 15, "perks": ["점사의 마지막 샷이 치명타 피해를 입힘", "기절 시간 감소"]}], lore:"벡터는 냉정하고 계산적인 전략가입니다. 자신을 강화하는 엑토늄만큼이나 정확하죠. 무자비하고 효율을 중시하는 벡터는 믿음이나 감정보다는 결과에 집중합니다.\n\n임무 때문에 이곳에 왔다고 주장하지만, 진의는 여전히 수수께끼로 남아 있습니다. 벡터는 항상 목적이 수단을 정당화한다고 생각합니다."},
-  remedy:  {wpn:{name:"불가사의",desc:"에너지 빔을 발사하는 레이저 총",rTier:"중거리",rLv:4,rDesc:"지속 빔 — 거리 유지력이 화력의 핵심",fire:"기본",mech:"레이저·지속 빔"}, growth:{hp:534,range:true,dmin:45,dmax:95}, statConfirmed:true, ko:"레메디", en:"Remedy",  role:"Support", tier:"A", hp:534, dps:"45~95",  emoji:"💊",
+  remedy:  {wpn:{name:"불가사의",desc:"에너지 빔을 발사하는 레이저 총",rTier:"중거리",rLv:4,rDesc:"지속 빔 — 거리 유지력이 화력의 핵심",fire:"기본",mech:"레이저·지속 빔"}, growth:{hp:534,range:true,dmin:45.37,dmax:95.28}, statConfirmed:true, ko:"레메디", en:"Remedy",  role:"Support", tier:"A", hp:534, dps:"45~95",  emoji:"💊",
            skills:[{"name": "응급처치", "desc": "체력을 회복하는 수류탄을 던집니다.", "slot": "기본", "lv": 1, "perks": ["충전 수 증가", "치유 수류탄이 이동 속도를 증가시킴"]}, {"name": "점프 패드", "desc": "지상에 점프 패드를 설치합니다.", "slot": "전술", "lv": 7, "perks": ["대기 시간 감소", "점프 패드로 치유 수류탄 투척"]}, {"name": "중력 깔때기", "desc": "범위 내 모든 것을 빨아들이는 깔때기를 생성합니다.", "slot": "궁극기", "lv": 12, "perks": ["활성 상태에서 피해를 입힘", "반경 증가"]}, {"name": "불가사의", "desc": "에너지 빔을 발사하는 레이저 총", "slot": "무기", "lv": 15, "perks": ["레이저 냉각 감소", "착지 시 피해를 입힘"]}], lore:"레메디는 자원을 차지하기 위해 끝없이 전쟁을 벌이는 악명 높은 엠페리움 출신입니다. 그녀는 자국의 이상을 숭배하며 자랐고, 그 가치를 옹호하며 자랑스러운 군의관으로 복무했습니다. 하지만 개인적인 비극을 맞이한 후 레메디의 세상이 흔들렸고, 자신이 믿었던 모든 것에 의문을 갖게 되었습니다.\n\n자국의 만행 뒤에 숨겨진 냉엄한 현실을 깨달은 레메디는 도망자가 될 것이라는 것을 알면서도 엠페리움으로부터 등을 돌렸습니다. 이제 그녀는 군대의 규율과 제국의 야망에서 벗어나 새로운 삶을 시작하려 합니다."},
-  khan:  {wpn:{name:"시냅스",desc:"전기 급증을 일으키는 총",rTier:"중거리",rLv:4,rDesc:"전기 빔 — 최대 4명 연쇄 타격",fire:"기본",mech:"레이저·4연쇄"}, growth:{hp:534,dps:80}, ko:"칸",     en:"Khan",    role:"Support", tier:"D", hp:534, dps:"80",  emoji:"🔮",
+  khan:  {wpn:{name:"시냅스",desc:"전기 급증을 일으키는 총",rTier:"중거리",rLv:4,rDesc:"전기 빔 — 최대 4명 연쇄 타격",fire:"기본",mech:"레이저·4연쇄"}, growth:{hp:534,dps:79.95}, ko:"칸",     en:"Khan",    role:"Support", tier:"D", hp:534, dps:"80",  emoji:"🔮",
            skills:[{"name": "추적기", "desc": "라이벌을 추적하고 충격 시 피해를 입히는 구체를 방출합니다.", "slot": "기본", "lv": 1, "perks": ["피해 시 실드 매트릭스 대기 시간 감소", "구체 충격 시 폭발"]}, {"name": "실드 매트릭스", "desc": "충격을 일으켜 범위 내 아군에게 방어막을 부여합니다.", "slot": "전술", "lv": 7, "perks": ["충격 시 이동 속도 증가", "첫 충격 시 무적"]}, {"name": "포탑", "desc": "어깨에 장착한 자동 발사 포탑을 배치합니다.", "slot": "궁극기", "lv": 12, "perks": ["포탑이 파괴되지 않고 만료되면 얼티밋 충전", "포탑 체력 증가"]}, {"name": "시냅스", "desc": "전기 급증을 일으키는 총", "slot": "무기", "lv": 15, "perks": ["연쇄 번개 볼트 발사", "방어막 획득 시 공격 범위 증가"]}], lore:"짐 칸 박사는 오로라 충돌 이후에 엑토늄을 연구한 최초의 과학자 중 한 명이었습니다. 박사는 희망을 품고 그랜트사에 몸을 담았지만, 그의 작업물이 무기가 되었을 때 회사를 떠났습니다. 구원을 찾고 싶었던 칸은 리코셰를 구축했고, 자신의 연구를 수행할 팀을 구성했습니다. \n\n그러나 그가 발명한 합성 엑토늄 코어가 오염을 확산시켜 땅을 뒤틀고 닿는 모든 것을 집어삼켰습니다.\n\n칸은 자신의 실수에 대한 책임을 짊어지고 있습니다. 칸은 투사가 아닙니다. 그는 임무의 지휘자로 침착하고 정확하며, 여전히 자신이 파괴한 것을 되돌리려 합니다."},
-  fury:  {wpn:{name:"천둥",desc:"두 발을 빠르게 발사하는 이중 총열 산탄총",rTier:"근거리",rLv:2,rDesc:"산탄 — 가까울수록 강함",fire:"점사",mech:"히트스캔·산탄"}, growth:{hp:728,dps:80}, ko:"퓨리",   en:"Fury",    role:"Tank",    tier:"B", hp:728, dps:"80",  emoji:"🥊",
+  fury:  {wpn:{name:"천둥",desc:"두 발을 빠르게 발사하는 이중 총열 산탄총",rTier:"근거리",rLv:2,rDesc:"산탄 — 가까울수록 강함",fire:"점사",mech:"히트스캔·산탄"}, growth:{hp:728,dps:79.78}, ko:"퓨리",   en:"Fury",    role:"Tank",    tier:"B", hp:728, dps:"80",  emoji:"🥊",
            skills:[{"name": "킥", "desc": "라이벌에게 피해를 입히고 기절시키는 강력한 타격을 가합니다.", "slot": "기본", "lv": 1, "perks": ["기절 지속 시간 증가", "마지막 명중 후 킥 대기 시간 초기화"]}, {"name": "오버드라이브", "desc": "받는 피해를 방어막으로 전환합니다.", "slot": "전술", "lv": 7, "perks": ["방어막 생성 중 속도 증가", "방어막 생성 후 폭발"]}, {"name": "지진의 분열", "desc": "에너지를 땅으로 흘려보내 전방에 바위 장애물을 생성합니다.", "slot": "궁극기", "lv": 12, "perks": ["배치 시 피해 입힘", "장애물 수 증가"]}, {"name": "천둥", "desc": "두 발을 빠르게 발사하는 이중 총열 산탄총", "slot": "무기", "lv": 15, "perks": ["제거 시 방어막 획득", "기절한 라이벌에게 치명타 피해"]}], lore:"한때 영국군 정예병이었던 퓨리는 완벽한 투사 양성을 목표로 했던 엑소슈트 기밀 프로그램에 선발되었습니다. 하지만 결국 퓨리는 망가졌습니다. 척추 부상으로 경력은 끝나버렸고, 군대는 증거를 묻었습니다.\n\n실패작으로 낙인찍힌 퓨리는 조용히 전역을 하게 되었습니다. 하지만 '선물' 하나를 얻었죠. 그녀의 목숨을 지킨 불안정한 엑소스켈레톤 프로토타입이었습니다. 퓨리는 자신을 살리는 동시에 자신을 가두는 슈트를 유지하며 어둠 속에서 살아남았습니다.\n\n칸 박사는 그녀의 슈트를 재건하여 무기로 탈바꿈시켰습니다. 이제 퓨리는 다시 일어나 명령이 아닌 자신을 위해서 싸우고 있습니다."},
-  jagger:  {wpn:{name:"중무장",desc:"발사 속도가 점점 빨라지는 블래스터 중기관총",rTier:"중거리",rLv:4,rDesc:"기관총 — 지속 사격",fire:"연사",mech:"히트스캔·연사"}, growth:{hp:680,range:true,dmin:53,dmax:93}, statConfirmed:true, ko:"재거",   en:"Jagger",  role:"Tank",    tier:"C", hp:680, dps:"53~93",  emoji:"🧱",
+  jagger:  {wpn:{name:"중무장",desc:"발사 속도가 점점 빨라지는 블래스터 중기관총",rTier:"중거리",rLv:4,rDesc:"기관총 — 지속 사격",fire:"연사",mech:"히트스캔·연사"}, growth:{hp:680,range:true,dmin:53.3,dmax:93.28}, statConfirmed:true, ko:"재거",   en:"Jagger",  role:"Tank",    tier:"C", hp:680, dps:"53~93",  emoji:"🧱",
            skills:[{"name": "강화 벽", "desc": "영웅 앞에 벽을 세워 공격을 막습니다.", "slot": "기본", "lv": 1, "perks": ["충전 수 증가", "벽 크기 및 체력 증가"]}, {"name": "레킹 볼", "desc": "빠르게 굴러가는 구체로 변신해 적을 기절시킵니다.", "slot": "전술", "lv": 7, "perks": ["들이받기 충돌 피해 증가", "레킹 볼에서 나온 후 방어막 획득"]}, {"name": "접근 금지 구역", "desc": "주위에 지뢰를 뿌립니다.", "slot": "궁극기", "lv": 12, "perks": ["지뢰 수 증가", "활성화 시 모든 대기 시간 초기화"]}, {"name": "중무장", "desc": "발사 속도가 점점 빨라지는 블래스터 중기관총", "slot": "무기", "lv": 15, "perks": ["얼티밋 충전 속도 증가", "최대 발사 속도 증가"]}], lore:"재거는 제대로 인정받지 못한 천재 과학자였습니다. 엉뚱한 결과로 이어지는 발명품을 만들어 내는 재주가 있었죠. 한번은 마음을 담은 선물을 만들었는데, 그 토스터는 쥐를 감지할 때마다 불길을 내뿜었습니다. 재거는 일에만 몰두하는 바람에 다른 것에는 신경을 쓸 겨를이 없었습니다. 물론 가족과 함께할 시간도 없었죠.\n\n그의 아내가 떠났을 때 재거의 세상은 무너졌습니다. 그리고 그 결과 일에 대한 집착은 더 강해졌습니다. 그런 최악의 상황에서 재거는 독특한 발명품을 개발했습니다. 거대한 기계 구체로 변신할 수 있는 슈트였죠. 처음에는 또 다른 실패작처럼 보였지만, 재거는 이내 그 힘을 이해하고 활용했습니다. 강한 정신과 혁신적인 방어구를 갖춘 재거는 출격할 준비가 되었습니다!"},
-  dread:  {wpn:{name:"프로토타입",desc:"동시에 모든 적을 향해 발사하는 다중 목표 총입니다.",rTier:"중거리",rLv:4,rDesc:"모든 적 동시 조준 다중 사격",fire:"기본",mech:"히트스캔·다중목표"}, growth:{hp:583,dps:76}, statConfirmed:true, ko:"드레드", en:"Dread",   role:"Tank", tier:"B", hp:583, dps:"76", emoji:"👓",
+  dread:  {wpn:{name:"프로토타입",desc:"동시에 모든 적을 향해 발사하는 다중 목표 총입니다.",rTier:"중거리",rLv:4,rDesc:"모든 적 동시 조준 다중 사격",fire:"기본",mech:"히트스캔·다중목표"}, growth:{hp:583,dps:75.66}, statConfirmed:true, ko:"드레드", en:"Dread",   role:"Tank", tier:"B", hp:583, dps:"76", emoji:"👓",
            skills:[{"name": "방패", "desc": "피해를 흡수하고 라이벌에게 던질 수 있는 방패를 전개합니다.", "slot": "기본", "lv": 1, "perks": ["방패 체력 감소 시 방패 피해 증가", "방패 활성화 시 속도 증가"]}, {"name": "도약", "desc": "강력한 점프를 충전합니다.", "slot": "전술", "lv": 7, "perks": ["충전 중 무적", "피해를 받으면 대기 시간 감소"]}, {"name": "봉쇄", "desc": "주변 적을 결박하여 끌고 가는 영역을 생성합니다.", "slot": "궁극기", "lv": 12, "perks": ["적 결박 시 발사 속도 증가", "적 결박 시 방패 획득"]}, {"name": "프로토타입", "desc": "동시에 모든 적을 향해 발사하는 다중 목표 총입니다.", "slot": "무기", "lv": 15, "perks": ["총알 한 발마다 치명타 확률이 적용됩니다.", "발사 시 공격 범위 증가"]}], lore:"에드 워커는 중서부의 한 작은 마을에서 따돌림을 당하며 자랐습니다. 그가 살던 마을은 오로라 충돌로 직격탄을 맞았고, 그 재앙으로 에드는 두 다리를 잃었습니다. 에드는 칸 박사가 이끄는 과학자 팀에게 구조되어 엑토늄으로 구동되는 실험 의족을 이식받게 되었습니다. 하룻밤 사이에 모두가 무시하던 꼬마는 학교 운동장에서 가장 빠른 아이가 되어 있었습니다. 하지만 다리가 강해졌다고 해서 외톨이 신세를 벗어날 수 있었던 것은 아니었습니다. 조금 다른 종류의 괴짜가 되었을 뿐이었습니다.\n\n자신의 인생을 송두리째 바꾼 그 물질을 이해하는 데 집착하게 된 드레드는 유출된 연구 논문을 뒤지고 고철 처리장에서 실험을 진행하며 혼자서 엑토늄에 대한 지식을 쌓았습니다. 그리고 방패를 시작으로 모든 장비를 직접 제작했습니다. 아무도 자신을 지켜주지 않는다는 사실을 자라면서 깨달았기 때문입니다.\n\n이제 리코셰에 탑승한 드레드는 오지랖 넓은 지적질과 지나치게 빠른 말로 모두를 귀찮게 하는 팀 내 공식 척척박사입니다. 일이 틀어질 때는, 대개 그 이유를 가장 먼저 알아내곤 합니다."}
 };
 
@@ -2855,7 +2869,9 @@ function renderRecs(){
 
 const SLOT_ICON={"기본":"🔹","전술":"🎯","궁극기":"💥","무기":"🔫"};
 const TIER_CLASS={"S":"S","A":"A","B":"B","C":"C","D":"D","E":"E"};
-function statBase(g,which){ return !g ? "?" : which==="hp" ? g.hp : g.range ? g.dmin+"~"+g.dmax : g.dps; }
+const evenRound = x => { const r=Math.round(x); return Math.abs(x%1)===.5 && r%2 ? r-1 : r; };
+const heroHp = (v,pct) => { let m=1; for(let i=0;i<pct;i+=5) m=Math.fround(m+Math.fround(.05)); return evenRound(Math.fround(v*m)); };
+function statBase(g,which){ return !g ? "?" : which==="hp" ? heroHp(g.hp,0) : g.range ? Math.round(g.dmin)+"~"+Math.round(g.dmax) : Math.round(g.dps); }
 const PATCH_L = {
   head:{ko:"밸런스 패치",en:"Balance Patch",ja:"バランス調整",zh:"平衡調整",fr:"Patch d'équilibrage",de:"Balance-Patch",es:"Parche de balance",pt:"Patch de balanceamento",ru:"Патч баланса"},
   buff:{ko:"버프",en:"Buff",ja:"強化",zh:"加強",fr:"Buff",de:"Buff",es:"Buff",pt:"Buff",ru:"Бафф"},
@@ -3045,12 +3061,22 @@ const TREE_L = {
   dps:{"ko":"초당 피해","en":"DPS","ja":"DPS","zh":"每秒傷害","fr":"DPS","de":"DPS","es":"DPS","pt":"DPS","ru":"Урон/с"},
   sum:{"ko":"이 트리로 얻는 것","en":"What this tree gives you","ja":"このツリーで得られるもの","zh":"這個技能樹帶來的效果","fr":"Ce que cet arbre apporte","de":"Das bringt dieser Baum","es":"Lo que da este árbol","pt":"O que esta árvore oferece","ru":"Что даёт это дерево"},
   none:{"ko":"아직 찍은 특성이 없어요. 트리의 시작 특성부터 눌러 보세요.","en":"No talents yet. Start with one of the first talents in the tree.","ja":"まだタレントがありません。ツリーの最初のタレントから選んでみましょう。","zh":"還沒有天賦。先從技能樹的起始天賦開始吧。","fr":"Aucun talent pour l’instant. Commence par l’un des premiers de l’arbre.","de":"Noch keine Talente. Beginne mit einem der ersten im Baum.","es":"Aún no hay talentos. Empieza por uno de los primeros del árbol.","pt":"Nenhum talento ainda. Comece por um dos primeiros da árvore.","ru":"Талантов пока нет. Начни с одного из первых в дереве."},
+  cmp:{"ko":"2.6.0 업데이트 전후 비교","en":"Before and after update 2.6.0","ja":"2.6.0アップデート前後の比較","zh":"2.6.0 更新前後比較","fr":"Avant / après la mise à jour 2.6.0","de":"Vor und nach Update 2.6.0","es":"Antes y después de la 2.6.0","pt":"Antes e depois da 2.6.0","ru":"До и после обновления 2.6.0"},
+  cmpOld:{"ko":"예전 Lv.{n}","en":"Old Lv.{n}","ja":"以前のLv.{n}","zh":"以前 Lv.{n}","fr":"Avant Lv.{n}","de":"Früher Lv.{n}","es":"Antes Lv.{n}","pt":"Antes Lv.{n}","ru":"Раньше Lv.{n}"},
+  cmpNow:{"ko":"이 트리","en":"This tree","ja":"このツリー","zh":"此技能樹","fr":"Cet arbre","de":"Dieser Baum","es":"Este árbol","pt":"Esta árvore","ru":"Это дерево"},
+  cmpDiff:{"ko":"차이","en":"Change","ja":"差","zh":"差異","fr":"Écart","de":"Diff.","es":"Cambio","pt":"Diferença","ru":"Разница"},
+  cmpDps:{"ko":"무기 초당 피해","en":"Weapon DPS","ja":"武器DPS","zh":"武器每秒傷害","fr":"DPS de l’arme","de":"Waffen-DPS","es":"DPS del arma","pt":"DPS da arma","ru":"Урон оружия/с"},
+  cmpSkill:{"ko":"스킬 피해·회복","en":"Skill damage & healing","ja":"スキルのダメージ・回復","zh":"技能傷害與治療","fr":"Dégâts et soins des compétences","de":"Fähigkeiten: Schaden & Heilung","es":"Daño y curación de habilidades","pt":"Dano e cura das habilidades","ru":"Урон и лечение способностей"},
+  cmpRest:{"ko":"다른 스킬 피해·회복","en":"Other skills","ja":"その他のスキル","zh":"其他技能","fr":"Autres compétences","de":"Andere Fähigkeiten","es":"Otras habilidades","pt":"Outras habilidades","ru":"Другие способности"},
+  cmpBase:{"ko":"기본값 = 100%","en":"base = 100%","ja":"基本値 = 100%","zh":"基礎值 = 100%","fr":"base = 100 %","de":"Grundwert = 100 %","es":"base = 100 %","pt":"base = 100%","ru":"база = 100%"},
+  cmpPerk:{"ko":"특전 수","en":"Active perks","ja":"有効なパーク","zh":"啟用的特長","fr":"Avantages actifs","de":"Aktive Vorteile","es":"Ventajas activas","pt":"Vantagens ativas","ru":"Активные навыки"},
+  cmpNote:{"ko":"예전에는 레벨마다 체력·피해·회복이 올랐고 최고 레벨은 15였어요. 재사용 대기시간·사거리·이동 속도는 레벨로 오르지 않아서, 찍은 만큼 예전보다 좋아져요. 특전 효과는 넣지 않은 값이에요.","en":"Health, damage and healing used to rise with every level, up to level 15. Cooldowns, range and speed never did, so those talents are pure gains. Perk effects are not included.","ja":"以前はレベルごとに体力・ダメージ・回復量が上がり、最高レベルは15でした。クールダウン・射程・移動速度はレベルでは上がらなかったので、解放した分だけ以前より良くなります。パークの効果は含みません。","zh":"以前每升一級，生命、傷害與治療都會提高，最高 15 級。冷卻時間、射程與移動速度不會隨等級提高，所以點了多少就比以前好多少。未計入特長效果。","fr":"Avant, la santé, les dégâts et les soins augmentaient à chaque niveau, jusqu’au 15. Recharge, portée et vitesse n’en dépendaient pas : ces talents sont un vrai gain. Effets des avantages non inclus.","de":"Früher stiegen Gesundheit, Schaden und Heilung mit jeder Stufe, bis Stufe 15. Abklingzeit, Reichweite und Tempo nicht – diese Talente sind also reiner Gewinn. Vorteile sind nicht eingerechnet.","es":"Antes la salud, el daño y la curación subían con cada nivel, hasta el 15. La recarga, el alcance y la velocidad no, así que esos talentos son pura mejora. No se incluyen los efectos de las ventajas.","pt":"Antes, vida, dano e cura subiam a cada nível, até o 15. Recarga, alcance e velocidade não, então esses talentos são puro ganho. Os efeitos das vantagens não estão incluídos.","ru":"Раньше здоровье, урон и лечение росли с каждым уровнем, до 15-го. Перезарядка, дальность и скорость — нет, поэтому эти таланты — чистый плюс. Эффекты навыков не учтены."},
   rules:{"ko":"알아 두면 좋은 것","en":"Good to know","ja":"知っておくと便利","zh":"小提醒","fr":"Bon à savoir","de":"Gut zu wissen","es":"Conviene saber","pt":"Bom saber","ru":"Полезно знать"},
   open:{"ko":"스킬 트리 짜 보기","en":"Plan the skill tree","ja":"スキルツリーを組む","zh":"規劃技能樹","fr":"Planifier l’arbre","de":"Fertigkeitenbaum planen","es":"Planificar el árbol","pt":"Planejar a árvore","ru":"Спланировать дерево"},
   r1:{"ko":"영웅 레벨마다 특성 포인트를 1개 받아요. 레벨 20이면 20개예요.","en":"Each hero level grants 1 Talent Point, so level 20 means 20 points.","ja":"ヒーローのレベルごとにタレントポイントを1獲得。レベル20なら20ポイントです。","zh":"英雄每級可獲得 1 點天賦點數，20 級共 20 點。","fr":"Chaque niveau de héros accorde 1 point de talent, soit 20 points au niveau 20.","de":"Jede Heldenstufe gewährt 1 Talentpunkt – auf Stufe 20 sind es 20.","es":"Cada nivel del héroe otorga 1 punto de talento: 20 puntos en el nivel 20.","pt":"Cada nível do herói concede 1 ponto de talento: 20 pontos no nível 20.","ru":"Каждый уровень героя даёт 1 очко таланта, на 20-м уровне их 20."},
   r2:{"ko":"특전 칸은 특전 상자에서 그 특전을 얻어야 해금할 수 있어요. 여기서는 모두 얻었다고 보고 계산해요.","en":"Perk nodes need the perk itself, found in Perk Boxes. This planner assumes you own them all.","ja":"パークのマスは、パークボックスでそのパークを入手すると解放できます。ここではすべて入手済みとして計算します。","zh":"特長節點需先從特長箱取得該特長才能解鎖。這裡以全部已取得來計算。","fr":"Les cases d’avantage exigent d’avoir trouvé l’avantage dans une Caisse d’atouts. Ici, on suppose que tu les as tous.","de":"Vorteil-Felder brauchen den Vorteil aus einer Perk-Kiste. Dieser Planer nimmt an, dass du alle hast.","es":"Los nodos de ventaja requieren haber conseguido la ventaja en una Caja de ventajas. Aquí se supone que las tienes todas.","pt":"Os nós de vantagem exigem ter a vantagem, obtida na Caixa de vantagens. Aqui supomos que você tem todas.","ru":"Для узлов с навыком нужен сам навык из Ящика перков. Здесь считается, что у тебя есть все."},
   r3:{"ko":"같은 능력치 특성은 서로 더해져요. 최대 체력 +5%를 3개 찍으면 +15%예요.","en":"Talents for the same stat add up: three +5% max health talents give +15%.","ja":"同じ能力値のタレントは足し算です。最大HP +5%を3つで+15%になります。","zh":"相同屬性的天賦會相加：三個最大生命值 +5% 就是 +15%。","fr":"Les talents d’une même stat s’additionnent : trois fois +5 % de santé maximale donnent +15 %.","de":"Talente für denselben Wert addieren sich: dreimal +5 % max. Gesundheit ergibt +15 %.","es":"Los talentos de una misma estadística se suman: tres de +5 % de salud máxima dan +15 %.","pt":"Talentos do mesmo atributo se somam: três de +5% de vida máxima dão +15%.","ru":"Таланты на одну характеристику складываются: три по +5% к макс. здоровью дают +15%."},
-  r4:{"ko":"게임에서 특성 초기화는 영웅 레벨 6 미만이면 무료예요. 그 뒤에는 영웅마다 한 번 무료이고, 다음부터 초기화 토큰 1개나 보석 30개가 들어요.","en":"In the game, resetting is free below hero level 6. After that each hero gets one free reset, then it costs 1 reset token or 30 gems.","ja":"ゲーム内のリセットはヒーローレベル6未満なら無料。以降はヒーローごとに1回無料で、その後はリセットトークン1個かジェム30個が必要です。","zh":"遊戲中英雄低於 6 級可免費重置；之後每位英雄可免費一次，再來需要 1 個重置代幣或 30 顆寶石。","fr":"En jeu, la réinitialisation est gratuite sous le niveau 6. Ensuite, une fois gratuite par héros, puis 1 jeton ou 30 gemmes.","de":"Im Spiel ist das Zurücksetzen unter Heldenstufe 6 kostenlos. Danach einmal pro Held kostenlos, dann 1 Token oder 30 Edelsteine.","es":"En el juego, restablecer es gratis por debajo del nivel 6. Después hay una vez gratis por héroe y luego cuesta 1 ficha o 30 gemas.","pt":"No jogo, redefinir é grátis abaixo do nível 6. Depois há uma vez grátis por herói e, em seguida, custa 1 ficha ou 30 gemas.","ru":"В игре сброс бесплатен до 6-го уровня героя. Потом — один раз бесплатно для каждого героя, дальше 1 жетон или 30 самоцветов."},
+  r4:{"ko":"게임에서 특성 초기화는 영웅 레벨 6 미만이면 무료예요. 그 뒤에는 영웅마다 한 번 무료이고, 다음부터 초기화 토큰 1개나 보석 30개가 들어요. 토큰은 상자에서도 나와요.","en":"In the game, resetting is free below hero level 6. After that each hero gets one free reset, then it costs 1 reset token or 30 gems. Boxes can also contain tokens.","ja":"ゲーム内のリセットはヒーローレベル6未満なら無料。以降はヒーローごとに1回無料で、その後はリセットトークン1個かジェム30個が必要です。トークンはボックスからも出ます。","zh":"遊戲中英雄低於 6 級可免費重置；之後每位英雄可免費一次，再來需要 1 個重置代幣或 30 顆寶石。代幣也會從寶箱開出。","fr":"En jeu, la réinitialisation est gratuite sous le niveau 6. Ensuite, une fois gratuite par héros, puis 1 jeton ou 30 gemmes. Les boîtes peuvent aussi contenir des jetons.","de":"Im Spiel ist das Zurücksetzen unter Heldenstufe 6 kostenlos. Danach einmal pro Held kostenlos, dann 1 Token oder 30 Edelsteine. Token gibt es auch in Kisten.","es":"En el juego, restablecer es gratis por debajo del nivel 6. Después hay una vez gratis por héroe y luego cuesta 1 ficha o 30 gemas. Las fichas también salen en cajas.","pt":"No jogo, redefinir é grátis abaixo do nível 6. Depois há uma vez grátis por herói e, em seguida, custa 1 ficha ou 30 gemas. As fichas também saem em caixas.","ru":"В игре сброс бесплатен до 6-го уровня героя. Потом — один раз бесплатно для каждого героя, дальше 1 жетон или 30 самоцветов. Жетоны также выпадают из ящиков."},
 };
 const TREE_ART={ff:"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALAAAACwBAMAAABdmfltAAAAMFBMVEX///////////////////////////////////////////////////////////////9Or7hAAAAAEHRSTlMAESIzRFVmd4iZqrvM3e7/dpUBFQAAAztJREFUeNrtms9rE0EUx3ezSbRFdKq12IOahIoHUeofIATtWYNH0VYFz/Yugn+B1rtgLl48qODBi9geFQrrDxRPSS3+IqBZwWiTbPK8xGLsTvZ9Z2YNlvkck+XD5E3ezJs36zgWi8VisVgsFovFYhkCLvCocCgwLp6aOVHIO18ry4+fmPxdB27VqUf32UVj2tSVdS0RUfdRzow3c4/+olYy4Z3waQPhBX1vtkoRdM7retM+RRIWNeftPklo6c3gOZLyQcc7SQO4qREIf5A4VA/GSRrIe+XMoBhU8+RynPiHYmpQLGppMhcvbijlHDFQyb8jHPGqwp7lc8ShgMUjxGIhialTmr5UnSfuonk9SkzKoPgUV/wdFPtccWg8ndXSei9f/EIy+9EfnwaqpGRCDAY5QwAlIBQZZBSIGIrbcUAMbWa7ATG0fqf54tQ0IvZybHEaWr7dabbYw/K/mJSYP+ICJi6wxXlMvJMtBreb1CYWCwPn8X8qdlGxGHoojJzsN4c4wBzEFRMqDoY94uTEK5i4u4nFVUz8hS2uYOIqW9zBxEtJiV3jh7zfZ7077HV2kTDe5pir2xK4lB18Kgy2FPp4bfjAK+/CRc9opgUv7J2pFUaM289hsfeQtTWVYbFzKGf4yLvOS07WZJv4kDvjQXwoWniQHe+a0UaIrD8kW0BGFZqA3V1BfMGyFuDi1LzB9pi0byhdS0cUerjNrYzabU3hf5ERDDHNKQS5yKk23yhMX4kjDudx8VHWRqiQ1o1tnMK7hQ/Z423dmRradm5tYR0V2rNJHTxSPph6IbeKmfwILkMec/CfZg2cUcGLwuhiS2hfbUaDVJNZnxLqzE4A5rbmhbeUptYV/QB+OjovFdxg3V0ovAax/Zv0qdX9Ko0Cd2xMxNS45bjmb/RmVe+tTfJHHmi1ONyqND+EVoeFpONqB1ojdvbJRvxOsydUk31xW7OPJAtyR2iKZXVdQ9cru6hd0BZH33GFQl98OP5wo9gGrBq4743k2EbxKzOdS9/giyd97DH4qkw/Z5XaCpz0u/6n97NwzJmvDmzd6JjP9DbCTlSzydVRj1+aye+oLN9ddMzjCsdisVgslv+CXxmY5D81LYELAAAAAElFTkSuQmCC",
   fc:"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALAAAACwBAMAAABdmfltAAAAMFBMVEX///////////////////////////////////////////////////////////////9Or7hAAAAAEHRSTlMAESIzRFVmd4iZqrvM3e7/dpUBFQAABNtJREFUeNrtWk1oXFUUPm8mP02k+Kb+VcUwoRRFGhlt8Wejg1iIboziSoSRFsGVSd0Fqk1F3GkLXXRVEwrdKDStS7Fp6EYESxNBQcW+pAX7E5oXtaadad77XIyZzJu5791z7ruhFd+3S96Zb+6cd8+553znEmXIkCFDhgwZMmTIkOG/C0dg6hKWbBM7O17a/mSB/Gtnvzm1ZPFnDU6hgYWPXVu89x9HBFd32eF9xUcLwmM23LC3Qbe42PiKb1O7w/mszvTr4TeeKhS27Bw9Vf/7ckpm50MAwC+7GzzO00cAAJfSMb8FAEF0HziDHgD8mIb3cQCovdb67/smAeCoOW+nD+BKqf1B/nMA4ZCxg8cBVIuqR7lxAFVTN28DcKukfpY/DeCMGW+HDwSxP7fTA8KyEfFw8gt6CMCyCW8XgN+TDN4D8LYB8T4gKCUZ5D3ghtmCTyabPGy05GGgprOZNPByB4CDOqMeANKN8QRQ1VuNAxeEQXcOmNCb9QIrsvDrAW5x7E4zHBZBBZjl2D0C/C3hzfkISxzDvI+wKCDuZe+jYda7aPbEBHsJAl84HgLXuikRdQuWUQFG2MR9wAmu7V3APJv4AFDi2uaBm2wX+5xwXgvr0OW7+IIoq3CdvFEUpz3ADNP0VYGLifLAdabppD7FG5k7viyxVLhvr4vvtNUMpzj5copTieiEhHiBqMyNu7LweJxnbopAdNw4nmpbKFxRphVRK4cZyrOISxTITt5p6mDutr9kxC+o9lv7inMunZcRnyenyCEm8mTEi0RM4jkZcXibiR0TYpe3YqEiAR6xs17EIoGmTrxEhdu5Yku4o4mVzsvxPJYMl8AgXiLHvUNWzCQO14sYqpSi2wDMFcuJ59aLeIZH3C8jvofo9XU6TIFDrDZ2WSyZAPv1Ia2sPzTZjWjvkPUSi3Jv+iwVrk+ubjzqcVS4XmBMmuAe8HXSVL3wniUTefWi5VaBVlU4rRIhbG7WVLgfrLZjtCax6vShjVKhp77pzmk/1i0WvYiIaEArRsia9GZ9qCmylNG7+dn8yctiYtwcdKrT1oSQaGT9aU+6iYpq1eSCpTZHGwyE/fAgdRVtyWOtXfWYLUGv1YWzliTIto9dtySatmWZKkPmNXh9FQR2hGlFABStSOnULhsOaQrvn4i65CkuICoxxNCaazA8meAMWL4i+ZBDn2T2Mc7dto3MEcC0Qyx1hMxqu6baCNGDRy20ksJBYdzZM59ytJnCx4nD2HhllqVednox4+OE7TadZuCdKkAodkSfgA3sQtX5AADwc9OlgmdGWElIy/xp0zWITVt2jk7hj1RpU31xA0BiZVDBCplfNamlOZoo4XJM/ACPcZgmXOdJmKd0C9V9InK2jn55dvHab18ffjnh/O4zaIuIyCkU6j/3RnwKF805qW1oVWQUhXI8Hxu2+jJWF7bLsYPZsRTEjhdT10VbBTKpo9QN3YBZuR6p61YUry/nGXVxLXXdGXUDSekwoKo4OC0vo6HDJZMmnbOVWy/6cGQFXqcf7hELIcyKI3hfKt1wNsYBAOExNyI2kQ10egCw8MmL/Zt2vDsFiIuxWGz+N+k37i/uJ0t4LnpcHSJreMxb4w0+Iou498gq73flVLd527H1ne39d/vff3Gc7KPgUoYMGTL8n/APuFNqm+Htn9QAAAAASUVORK5CYII=",
@@ -3150,7 +3176,7 @@ function renderTree(){
       <div class="tkfoot"><button class="tkb" onclick="treeReset()"><span>${TKL("reset")}</span><img src="${TREE_ART.token}" alt=""></button><button class="tkb alt" onclick="treeShare()"><span>${TKL("share")}</span></button></div>
     </div>
     <div class="tklegend">${legend}</div>
-    <div class="tksum" id="treeSum"></div>
+    <div class="tkpair"><div class="tksum" id="treeCmp"></div><div class="tksum" id="treeSum"></div></div>
     <div class="tkrules"><b>${TKL("rules")}</b><ul>${["r1","r2","r3","r4"].map(k=>`<li>${TKL(k)}</li>`).join("")}</ul></div>`;
   treeDraw();
 }
@@ -3173,7 +3199,7 @@ function treeDraw(){
   const det=document.getElementById("treeDet");
   det.innerHTML=treeSel>=0&&nodes[treeSel]?treeDetail(h,treeSel,set,left):`<p class="tkhint">${TKL("pick")}</p>`;
   if(inDet){ const b=det.querySelector("button"); if(b) b.focus({preventScroll:true}); }
-  treeDrawSum();
+  treeDrawCmp(); treeDrawSum();
 }
 function treeDetail(h,i,set,left){
   const n=TREE[h][i], f=treeInfo(h,i), on=set.has(i), row=(a,b)=>`<div class="tkfx"><span>${a}</span><i class="tkarr"></i><b>${b}</b></div>`;
@@ -3192,7 +3218,26 @@ function treeDetail(h,i,set,left){
 }
 function treeStatRow(h, hpPct, dmgPct){
   const g=HEROES[h].growth, up=(v,p)=>Math.round(v*(100+p)/100);
-  return { hp:up(g.hp,hpPct), dps:g.range?up(g.dmin,dmgPct)+"~"+up(g.dmax,dmgPct):up(g.dps,dmgPct) };
+  return { hp:heroHp(g.hp,hpPct), dps:g.range?up(g.dmin,dmgPct)+"~"+up(g.dmax,dmgPct):up(g.dps,dmgPct) };
+}
+const TREE_OLD_MAX = 15, treeOldUp = lv => (65+2*lv)/65;
+function treeOldRow(h, lv){
+  const g=HEROES[h].growth, d=v=>Math.round(v*treeOldUp(lv));
+  return { hp:evenRound(g.hp+Math.round(g.hp*.03)*lv), dps:g.range?d(g.dmin)+"~"+d(g.dmax):d(g.dps), perks:[1,7,12,15].filter(x=>x<=lv).length };
+}
+function treeDrawCmp(){
+  const el=document.getElementById("treeCmp"); if(!el) return;
+  const h=treeHero, H=HEROES[h], p=treeGet(h), lv=Math.min(TREE_OLD_MAX,p.lv), {by,perks}=treeTotals(h,p.t), up=treeOldUp(lv);
+  const dm=by[3][1]||0, o=treeOldRow(h,lv), n=treeStatRow(h,by[4][8]||0,dm), sk=[0,1,2].filter(i=>by[i][4]);
+  const chg=x=>{ const r=Math.round((x-1)*100); return [r>0?"up":r<0?"dn":"eq", (r>0?"+":r<0?"−":"")+Math.abs(r)+"%"]; };
+  const row=(k,lab,a,b,[c,d],sub)=>`<tr><th scope="row"><div>${k?`<i class="tkx k-${k}"></i>`:`<img src="${TREE_ART.pc}" alt="">`}<span>${lab}${sub?`<small>${sub}</small>`:""}</span></div></th><td>${a}</td><td class="now">${b}</td><td class="${c}">${d}</td></tr>`;
+  const pct=v=>Math.round(v*100)+"%", skill=(lab,v,first)=>row("damage",lab,pct(up),pct(1+v/100),chg((1+v/100)/up),first?TKL("cmpBase"):"");
+  const dp=perks.length-o.perks;
+  el.innerHTML=`<b class="tkh">${TKL("cmp")}</b><table class="tkcmp"><thead><tr><td></td><th scope="col">${TKL("cmpOld").replace("{n}",lv)}</th><th scope="col">${TKL("cmpNow")}</th><th scope="col">${TKL("cmpDiff")}</th></tr></thead><tbody>`
+    + row("survival",TREE_STAT[8][LANG]||TREE_STAT[8].en,o.hp,n.hp,chg(n.hp/o.hp)) + row("damage",TKL("cmpDps"),o.dps,n.dps,chg((1+dm/100)/up))
+    + sk.map((i,j)=>skill(T(H.skills[i].name)+" · "+(TREE_STAT[4][LANG]||TREE_STAT[4].en),by[i][4],!j)).join("") + (sk.length<3?skill(TKL(sk.length?"cmpRest":"cmpSkill"),0,!sk.length):"")
+    + row("",TKL("cmpPerk"),o.perks,perks.length,[dp>0?"up":dp<0?"dn":"eq",(dp>0?"+":dp<0?"−":"")+Math.abs(dp)])
+    + `</tbody></table><p class="tkcmpn">${TKL("cmpNote")}</p>`;
 }
 function treeDrawSum(){
   const el=document.getElementById("treeSum"); if(!el) return;
@@ -3994,7 +4039,7 @@ const GAME_PATCH = {
         "⬆️ <b>최고 레벨 15 → 20</b> — 지금 영웅 레벨과 얻은 특전은 그대로 유지돼요",
         "⚖️ <b>능력치 구조가 바뀜</b> — 레벨이 올라도 체력과 피해가 저절로 오르지 않고, 스킬 트리에서 골라 올려요. 개발사는 교전 시간과 메타가 달라질 거라며, 의견을 보고 밸런스를 더 조정하겠다고 했어요",
         "🪙 <b>강화 비용 인하</b> — 레벨 9~15 구간이 싸졌어요. 레벨 15까지 48만 → <b>40만 4천 코인</b>, 레벨 20까지는 76만 9천 코인이에요",
-        "🔄 <b>특성 초기화</b> — 영웅 레벨 6 미만은 무료예요. 그 뒤엔 영웅마다 한 번 무료, 다음부터 초기화 토큰 1개나 보석 30개가 들어요",
+        "🔄 <b>특성 초기화</b> — 영웅 레벨 6 미만은 무료예요. 그 뒤엔 영웅마다 한 번 무료, 다음부터 초기화 토큰 1개나 보석 30개가 들어요. 토큰은 상자에서도 나와요",
         "🎮 <b>게임패드 지원</b> — 설정에서 버튼을 다시 지정할 수 있어요",
         "🛠 서퍼 의상을 입은 레오가 보이지 않을 수 있던 오류 수정"],
     en:[
@@ -4002,7 +4047,7 @@ const GAME_PATCH = {
         "⬆️ <b>Max level 15 → 20</b> — you keep your current hero levels and the perks you've found",
         "⚖️ <b>Stats work differently</b> — health and damage no longer rise on their own with levels; you raise them in the Skill Tree. The studio expects time-to-kill and the meta to shift, and will keep adjusting balance based on feedback",
         "🪙 <b>Cheaper upgrades</b> — levels 9–15 cost less. Reaching level 15 drops from 480,000 to <b>404,000 coins</b>; level 20 takes 769,000",
-        "🔄 <b>Resetting talents</b> — free below hero level 6. After that, one free reset per hero, then 1 reset token or 30 gems",
+        "🔄 <b>Resetting talents</b> — free below hero level 6. After that, one free reset per hero, then 1 reset token or 30 gems. Boxes can also contain tokens",
         "🎮 <b>Gamepad support</b> — buttons can be remapped in Settings",
         "🛠 Fixed a bug that could make Leo invisible in his Surfer outfit"],
     ja:[
@@ -4010,7 +4055,7 @@ const GAME_PATCH = {
         "⬆️ <b>最大レベル15 → 20</b> — 今のヒーローレベルと入手済みのパークは引き継がれます",
         "⚖️ <b>能力値の仕組みが変更</b> — レベルを上げても体力とダメージは自動で上がらず、スキルツリーで選んで伸ばします。開発チームは戦闘時間やメタが変わると見ており、意見を見ながらバランスをさらに調整するとしています",
         "🪙 <b>強化コスト値下げ</b> — レベル9〜15が安くなりました。レベル15まで48万 → <b>40万4千コイン</b>、レベル20までは76万9千コインです",
-        "🔄 <b>タレントのリセット</b> — ヒーローレベル6未満は無料。以降はヒーローごとに1回無料、その後はリセットトークン1個かジェム30個が必要です",
+        "🔄 <b>タレントのリセット</b> — ヒーローレベル6未満は無料。以降はヒーローごとに1回無料、その後はリセットトークン1個かジェム30個が必要です。トークンはボックスからも出ます",
         "🎮 <b>ゲームパッド対応</b> — 設定でボタンの割り当てを変更できます",
         "🛠 サーファーのコスチュームを着たレオが見えなくなることがある不具合を修正"],
     zh:[
@@ -4018,7 +4063,7 @@ const GAME_PATCH = {
         "⬆️ <b>最高等級 15 → 20</b> — 目前的英雄等級與已取得的特長都會保留",
         "⚖️ <b>屬性機制改變</b> — 升級不再自動提高生命與傷害，改由技能樹自行強化。開發團隊預期交戰時間與環境會改變，並會依意見繼續調整平衡",
         "🪙 <b>強化費用降低</b> — 9～15 級變便宜。升到 15 級由 48 萬降為 <b>40 萬 4 千金幣</b>，升到 20 級共需 76 萬 9 千金幣",
-        "🔄 <b>重置天賦</b> — 英雄低於 6 級免費；之後每位英雄可免費一次，再來需要 1 個重置代幣或 30 顆寶石",
+        "🔄 <b>重置天賦</b> — 英雄低於 6 級免費；之後每位英雄可免費一次，再來需要 1 個重置代幣或 30 顆寶石。代幣也會從寶箱開出",
         "🎮 <b>支援控制器</b> — 可在設定中重新指派按鍵",
         "🛠 修正里歐穿上「衝浪手」服裝時可能隱形的問題"],
     fr:[
@@ -4026,7 +4071,7 @@ const GAME_PATCH = {
         "⬆️ <b>Niveau max 15 → 20</b> — tu gardes tes niveaux de héros et les avantages obtenus",
         "⚖️ <b>Des stats repensées</b> — la santé et les dégâts n'augmentent plus tout seuls avec le niveau : tu les améliores dans l'arbre. Le studio s'attend à un temps d'élimination et une méta différents, et continuera d'équilibrer selon vos retours",
         "🪙 <b>Améliorations moins chères</b> — les niveaux 9 à 15 coûtent moins. Atteindre le niveau 15 passe de 480 000 à <b>404 000 pièces</b> ; le niveau 20 en demande 769 000",
-        "🔄 <b>Réinitialiser les talents</b> — gratuit sous le niveau 6. Ensuite, une fois gratuite par héros, puis 1 jeton ou 30 gemmes",
+        "🔄 <b>Réinitialiser les talents</b> — gratuit sous le niveau 6. Ensuite, une fois gratuite par héros, puis 1 jeton ou 30 gemmes. Les boîtes peuvent aussi contenir des jetons",
         "🎮 <b>Manette prise en charge</b> — touches réattribuables dans les Paramètres",
         "🛠 Correction d'un bug qui pouvait rendre Léo invisible dans sa tenue Surfeur"],
     de:[
@@ -4034,7 +4079,7 @@ const GAME_PATCH = {
         "⬆️ <b>Höchststufe 15 → 20</b> — deine Heldenstufen und gefundenen Vorteile bleiben erhalten",
         "⚖️ <b>Neue Werte-Logik</b> — Gesundheit und Schaden steigen nicht mehr automatisch mit der Stufe, sondern über den Fertigkeitenbaum. Das Studio erwartet andere Kampfzeiten und eine neue Meta und will die Balance anhand des Feedbacks weiter anpassen",
         "🪙 <b>Günstigere Upgrades</b> — die Stufen 9–15 kosten weniger. Bis Stufe 15 sind es statt 480.000 nur noch <b>404.000 Münzen</b>, bis Stufe 20 insgesamt 769.000",
-        "🔄 <b>Talente zurücksetzen</b> — unter Heldenstufe 6 kostenlos. Danach einmal pro Held gratis, dann 1 Token oder 30 Edelsteine",
+        "🔄 <b>Talente zurücksetzen</b> — unter Heldenstufe 6 kostenlos. Danach einmal pro Held gratis, dann 1 Token oder 30 Edelsteine. Token gibt es auch in Kisten",
         "🎮 <b>Controller-Unterstützung</b> — Tasten in den Einstellungen neu belegbar",
         "🛠 Behoben: Leo konnte im Surfer-Outfit unsichtbar werden"],
     es:[
@@ -4042,7 +4087,7 @@ const GAME_PATCH = {
         "⬆️ <b>Nivel máximo 15 → 20</b> — conservas los niveles de tus héroes y las ventajas conseguidas",
         "⚖️ <b>Cambian las estadísticas</b> — la salud y el daño ya no suben solos con el nivel: se mejoran en el árbol. El estudio espera que cambien la duración de los combates y el meta, y seguirá ajustando el equilibrio según las opiniones",
         "🪙 <b>Mejoras más baratas</b> — los niveles 9 a 15 cuestan menos. Llegar al nivel 15 baja de 480 000 a <b>404 000 monedas</b>; al 20 son 769 000",
-        "🔄 <b>Restablecer talentos</b> — gratis por debajo del nivel 6. Después, una vez gratis por héroe y luego 1 ficha o 30 gemas",
+        "🔄 <b>Restablecer talentos</b> — gratis por debajo del nivel 6. Después, una vez gratis por héroe y luego 1 ficha o 30 gemas. Las fichas también salen en cajas",
         "🎮 <b>Compatible con mando</b> — puedes reasignar los botones en Ajustes",
         "🛠 Corregido un error que podía volver invisible a Leo con su atuendo Surfista"],
     pt:[
@@ -4050,7 +4095,7 @@ const GAME_PATCH = {
         "⬆️ <b>Nível máximo 15 → 20</b> — você mantém os níveis dos heróis e as vantagens que já conseguiu",
         "⚖️ <b>Atributos repensados</b> — vida e dano não sobem mais sozinhos com o nível: você melhora na árvore. O estúdio espera mudanças no tempo de combate e no meta, e vai continuar ajustando o equilíbrio com base no feedback",
         "🪙 <b>Melhorias mais baratas</b> — os níveis 9 a 15 custam menos. Chegar ao nível 15 cai de 480.000 para <b>404.000 moedas</b>; ao 20 são 769.000",
-        "🔄 <b>Redefinir talentos</b> — grátis abaixo do nível 6. Depois, uma vez grátis por herói e, em seguida, 1 ficha ou 30 gemas",
+        "🔄 <b>Redefinir talentos</b> — grátis abaixo do nível 6. Depois, uma vez grátis por herói e, em seguida, 1 ficha ou 30 gemas. As fichas também saem em caixas",
         "🎮 <b>Suporte a controle</b> — botões remapeáveis nas Configurações",
         "🛠 Corrigido um erro que podia deixar Leo invisível com a roupa Surfista"],
     ru:[
@@ -4058,7 +4103,7 @@ const GAME_PATCH = {
         "⬆️ <b>Максимальный уровень 15 → 20</b> — уровни героев и найденные навыки сохраняются",
         "⚖️ <b>Характеристики работают иначе</b> — здоровье и урон больше не растут сами с уровнем, их повышают в дереве развития. Студия ожидает, что изменятся длительность боёв и мета, и продолжит править баланс по отзывам",
         "🪙 <b>Улучшения дешевле</b> — уровни 9–15 стоят меньше. До 15-го уровня теперь нужно не 480 000, а <b>404 000 монет</b>, до 20-го — 769 000",
-        "🔄 <b>Сброс талантов</b> — бесплатно до 6-го уровня героя. Потом один раз бесплатно для каждого героя, дальше 1 жетон или 30 самоцветов",
+        "🔄 <b>Сброс талантов</b> — бесплатно до 6-го уровня героя. Потом один раз бесплатно для каждого героя, дальше 1 жетон или 30 самоцветов. Жетоны также выпадают из ящиков",
         "🎮 <b>Поддержка геймпада</b> — кнопки можно переназначить в настройках",
         "🛠 Исправлена ошибка, из-за которой Лео в наряде «Сёрфер» мог стать невидимым"]
   },
@@ -4133,6 +4178,16 @@ const GAME_ROADMAP = {
   ]
 };
 const SITE_UPDATES = [
+  { date:"2026-12-24",
+    ko:"⚖️ <b>스킬 트리</b>에서 게임 업데이트 전후를 비교할 수 있어요. 트리를 짜면 체력·초당 피해·스킬 피해가 <b>예전 레벨 15와 얼마나 다른지</b> 바로 나와요",
+    en:"⚖️ The <b>Skill Tree</b> planner now compares before and after the game update. Build a tree and see how its health, DPS and skill damage <b>differ from the old level 15</b>",
+    ja:"⚖️ <b>スキルツリー</b>でアップデート前後を比べられるようになりました。ツリーを組むと、体力・DPS・スキルダメージが<b>以前のレベル15とどれだけ違うか</b>がすぐに分かります",
+    zh:"⚖️ <b>技能樹</b>新增更新前後比較。規劃技能樹時，會直接顯示生命、每秒傷害與技能傷害<b>和以前的 15 級差多少</b>",
+    fr:"⚖️ L’<b>arbre de compétences</b> compare maintenant l’avant et l’après mise à jour. Compose un arbre et vois l’écart de santé, de DPS et de dégâts <b>avec l’ancien niveau 15</b>",
+    de:"⚖️ Der <b>Fertigkeitenbaum</b> vergleicht jetzt vor und nach dem Update. Plane einen Baum und sieh, wie Gesundheit, DPS und Fähigkeitsschaden <b>von der alten Stufe 15 abweichen</b>",
+    es:"⚖️ El <b>árbol de habilidades</b> ya compara el antes y el después de la actualización. Monta un árbol y mira cuánto cambian la salud, el DPS y el daño de habilidades <b>frente al antiguo nivel 15</b>",
+    pt:"⚖️ A <b>árvore de habilidades</b> agora compara antes e depois da atualização. Monte uma árvore e veja quanto a vida, o DPS e o dano das habilidades mudam <b>em relação ao antigo nível 15</b>",
+    ru:"⚖️ В <b>дереве развития</b> теперь можно сравнить «до» и «после» обновления. Собери дерево — и сразу увидишь, насколько здоровье, урон/с и урон способностей <b>отличаются от прежнего 15-го уровня</b>" },
   { date:"2026-12-23",
     ko:"🔍 <b>경기 분석</b>이 게임 2.6.0 경기도 읽어요. 결과 카드에는 스킬 트리에서 찍은 <b>특전이 모두</b> 나와요",
     en:"🔍 <b>Match analysis</b> now reads game 2.6.0 matches. Result cards show <b>every perk</b> picked in the Skill Tree",
@@ -5005,7 +5060,7 @@ if("serviceWorker" in navigator){
   window.addEventListener("load", () => { navigator.serviceWorker.register("sw.js").catch(()=>{}); });
 }
 
-const SITE_VERSION = "2026.12.23-d";
+const SITE_VERSION = "2026.12.24-a";
 function showVersion(){ const v=document.getElementById("verTag"); if(v) v.textContent="v"+SITE_VERSION; }
 if(document.readyState==="loading") document.addEventListener("DOMContentLoaded", showVersion);
 else showVersion();
